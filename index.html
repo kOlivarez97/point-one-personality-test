@@ -422,7 +422,7 @@ body.inside header{background:var(--navy)!important}
 <div class="tabs vtog" id="dashview" role="tablist"><button data-v="all" aria-selected="true">Company profile</button><button data-v="people" aria-selected="false">Employee profiles</button><button data-v="mine" aria-selected="false">Personalized view</button></div>
 <div class="viewas" id="viewas" style="display:none"><label><b>Viewing as</b><select id="viewassel"></select></label></div>
 <p class="note" id="dashviewnote">The whole company: how the team leans, what would balance it, and how to manage and develop each person.</p>
-<div id="dashbody"></div>
+<div id="phasebar"></div><div id="dashbody"></div>
 <details class="card noprint" style="margin-top:26px"><summary><b>What each part means</b> <span class="note">· general meaning of every scale and Working Genius</span></summary>
 <p class="note">Hover over a card for more, or click it for the full breakdown.</p>
 <div class="dims" id="dashdims"></div><div class="dims wgdims" id="dashwgdims"></div></details>
@@ -2121,8 +2121,18 @@ function wirePeople(rows,pairs){
   document.querySelectorAll('.pplpick').forEach(b=>b.onclick=()=>{show(+b.dataset.i);$('pplhead').scrollIntoView({behavior:'smooth'})});
   show(0);
 }
-function renderDash(rows){
-  const n=rows.length,B=$('dashbody');P1.dashRows=rows;const mode=P1.dashMode||'all';
+// While TEST_PHASE is true, every result is a tester run. At the green light, results get batch:'test' and TEST_PHASE becomes false.
+const TEST_PHASE=true;
+function phaseRows(all){
+  const test=all.filter(r=>r.batch==='test'),bar=$('phasebar');let rows=all;
+  if(TEST_PHASE)bar.innerHTML='<div class="card warnbox"><h3>Testing phase</h3><p>Every result here is a tester run. When real results start, these will be moved to a separate tester batch so the company results only use real submissions.</p></div>';
+  else{rows=P1.batchView?test:all.filter(r=>r.batch!=='test');rows.notTaken=all.notTaken;
+    bar.innerHTML=test.length?`<div class="card"><p>${P1.batchView?'<b>Showing the tester batch</b> ('+test.length+'). These are not real results.':'Showing real results only. '+test.length+' tester results are kept separately.'} <button class="ghost" id="batchtog">${P1.batchView?'Back to real results':'View tester batch'}</button></p></div>`:'';
+    const b=$('batchtog');if(b)b.onclick=()=>{P1.batchView=!P1.batchView;renderDash(all)}}
+  return rows}
+function renderDash(allRows){
+  const rows=phaseRows(allRows);
+  const n=rows.length,B=$('dashbody');P1.dashRows=allRows;const mode=P1.dashMode||'all';
   if(!n){B.innerHTML='<p>No one has saved results yet.</p>';return}
   const pct=(x)=>Math.round(x/n*100);
   // letters
