@@ -215,6 +215,7 @@ h1{letter-spacing:-.02em}h2{letter-spacing:-.01em}
 .sun p{color:#dfe4f3}.sun .plan div{background:rgba(255,255,255,.09);color:#fff;box-shadow:none;border-top-color:#f9a72b}.sun .plan b{color:#f9a72b}
 .tabs button[aria-selected=true]{background:#14215a;border-color:#14215a}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.ppltbl{overflow-x:auto}.ppltbl table{width:100%;border-collapse:collapse;font-size:14px}.ppltbl th,.ppltbl td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}.pplpick{background:none;padding:0;min-height:0;color:var(--accent);text-decoration:underline;font-weight:600;text-align:left}
 
 #gate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:var(--bg,#fff);padding:24px}
 #gate .gbox{max-width:440px;width:100%;text-align:center;border:1px solid rgba(127,127,127,.25);border-radius:16px;padding:36px 28px;background:var(--card,#fff);box-shadow:0 10px 40px rgba(0,0,0,.08)}
@@ -346,8 +347,10 @@ body.inside header{background:var(--navy)!important}
 <p id="p1wait" class="note">Checking your Point One sign-in…</p>
 <div id="p1signed" hidden>
 <p>Signed in as <b id="p1who"></b>.</p>
-<label class="p1lab">Your job title <span class="note">(optional)</span><input id="p1role" maxlength="80" placeholder="for example: Estimator, Project Manager, Technician"></label>
-<p class="note" id="p1rolenote"></p>
+<label class="p1lab">First name<input id="p1first" maxlength="40" autocomplete="given-name"></label>
+<label class="p1lab">Last name<input id="p1last" maxlength="40" autocomplete="family-name"></label>
+<input type="hidden" id="p1role">
+<p class="note" id="p1rolenote" hidden></p>
 <label class="p1check"><input type="checkbox" id="p1consent"> <span>I agree to have my name, role and results saved. Point One uses this test for team development. Results are seen only by managers. They are used to understand team strengths and how we work together, not for hiring, pay, promotion or discipline decisions. Taking part is voluntary and I can delete my results at any time.</span></label>
 <p class="note" id="p1saved"></p>
 <div class="nav"><button class="ghost" id="p1del" hidden>Delete my saved results</button></div>
@@ -416,7 +419,7 @@ body.inside header{background:var(--navy)!important}
 <textarea id="formtext" rows="6" placeholder="Paste the rows from the form's Excel file here"></textarea>
 <div class="nav"><button class="go" id="formimp">Import</button><span class="note" id="formmsg"></span></div>
 </details>
-<div class="tabs vtog" id="dashview" role="tablist"><button data-v="all" aria-selected="true">Company view</button><button data-v="mine" aria-selected="false">Personalized view</button></div>
+<div class="tabs vtog" id="dashview" role="tablist"><button data-v="all" aria-selected="true">Company profile</button><button data-v="people" aria-selected="false">Employee profiles</button><button data-v="mine" aria-selected="false">Personalized view</button></div>
 <div class="viewas" id="viewas" style="display:none"><label><b>Viewing as</b><select id="viewassel"></select></label></div>
 <p class="note" id="dashviewnote">The whole company: how the team leans, what would balance it, and how to manage and develop each person.</p>
 <div id="dashbody"></div>
@@ -1674,10 +1677,11 @@ async function initCloud(){
     P1.db=db;P1.user=user;P1.id=await user.id();P1.ready=true;
     P1.admin=!!(await user.canEdit());
     const me=await user.me();$('p1who').textContent=(me&&me.name)||'your Point One account';
-    P1.ek=ekey(me&&me.email);
+    P1.ek=ekey(me&&me.email);P1.email=String((me&&me.email)||'').toLowerCase();
+    {const np=String((me&&me.name)||'').trim().split(/\s+/).filter(Boolean);if(np.length>1){$('p1first').value=np[0];$('p1last').value=np[np.length-1]}}
     $('hdrdash').hidden=!P1.admin;
     const snap=await db.doc('results/'+P1.id).get();
-    if(snap.exists){const d=snap.data();$('p1role').value=d.role||'';$('p1consent').checked=!!d.consent;$('p1saved').textContent='You have results saved from '+new Date(d.date).toLocaleDateString()+'. Taking a test again replaces them.';$('p1del').hidden=false}
+    if(snap.exists){const d=snap.data();$('p1role').value=d.role||'';if(d.first)$('p1first').value=d.first;if(d.last)$('p1last').value=d.last;$('p1consent').checked=!!d.consent;$('p1saved').textContent='You have results saved from '+new Date(d.date).toLocaleDateString()+'. Taking a test again replaces them.';$('p1del').hidden=false}
     if(P1.ek){try{const d=await db.doc('directory/'+P1.ek).get();if(d.exists){const x=d.data();if(!$('p1role').value&&x.title){$('p1role').value=x.title;$('p1rolenote').textContent='Filled in from the Point One staff list. Change it if it is out of date.'}}}catch(e){}}
     cloudState('ok');
   }catch(e){clearTimeout(t);cloudState('none')}
@@ -1687,9 +1691,11 @@ function cloudState(s){
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-mode]');if(!b||b.closest('#res'))return;
-  if(P1.ready&&!$('p1consent').checked){e.stopImmediatePropagation();e.preventDefault();$('p1msg').textContent='Please read and check the box above before you start.';$('p1box').scrollIntoView({behavior:'smooth',block:'center'})}
+  if(!P1.ready)return;
+  const miss=!$('p1first').value.trim()||!$('p1last').value.trim()?'Please fill in your first and last name before you start.':!$('p1consent').checked?'Please read and check the box above before you start.':'';
+  if(miss){e.stopImmediatePropagation();e.preventDefault();$('p1msg').textContent=miss;$('p1box').scrollIntoView({behavior:'smooth',block:'center'})}
 },true);
-$('p1consent').onchange=()=>{$('p1msg').textContent=''};
+['p1consent','p1first','p1last','p1role'].forEach(id=>$(id).addEventListener('input',()=>{$('p1msg').textContent=''}));
 $('p1del').onclick=async()=>{
   if(!P1.ready||!confirm('Delete your saved results from the Point One results? This cannot be undone.'))return;
   try{await P1.db.doc('results/'+P1.id).delete();$('p1saved').textContent='Your saved results were deleted.';$('p1del').hidden=true}catch(e){$('p1saved').textContent='Could not delete right now. Try again later.'}
@@ -1734,7 +1740,8 @@ async function cloudSave(entry,w){
   if(!P1.ready){msg.textContent='Not saved to Point One results (not signed in). Use Copy results to send them instead.';return}
   if(!$('p1consent').checked){msg.textContent='Not saved to Point One results, because the consent box was not checked.';return}
   const wg=w?wgScore(w).map(o=>({k:o.k,pct:o.pct})):null;
-  const doc={uid:P1.id,ek:P1.ek||'',role:$('p1role').value.trim().slice(0,80),consent:true,consentAt:new Date().toISOString(),date:entry.date,mode:entry.mode||'basic',type:entry.type,pcts:entry.pcts,parts:entry.parts||null,wg};
+  const first=$('p1first').value.trim().slice(0,40),last=$('p1last').value.trim().slice(0,40);
+  const doc={uid:P1.id,ek:P1.ek||'',email:P1.email||'',first,last,name:(first+' '+last).trim(),role:$('p1role').value.trim().slice(0,80),consent:true,consentAt:new Date().toISOString(),date:entry.date,mode:entry.mode||'basic',type:entry.type,pcts:entry.pcts,parts:entry.parts||null,wg};
   try{await P1.db.doc('results/'+P1.id).set(doc);msg.textContent='Saved to Point One results.';$('p1del').hidden=false}
   catch(e){msg.textContent='Could not save to Point One results right now. Use Copy results to send them instead.'}
 }
@@ -1865,7 +1872,7 @@ async function openDash(){
   let staff=[];try{const s=await P1.db.doc('roster/all').get();if(s.exists)staff=s.data().rows||[]}catch(e){}
   P1.staffList=staff;
   const byKey={};staff.forEach(p=>byKey[ekey(p.email)]=p);
-  rows.forEach(r=>{let p=r.ek&&byKey[r.ek];if(!p&&r.name){p=staffByName(staff,r.name);if(p)r.ek=ekey(p.email)}if(p){r.name=p.name||r.name;r.title=p.title||r.role;r.desc=p.desc||''}else r.title=r.role||''});
+  rows.forEach(r=>{let p=r.ek&&byKey[r.ek];if(!p&&r.name){p=staffByName(staff,r.name);if(p)r.ek=ekey(p.email)}if(p){r.name=p.name||r.name;r.title=p.title||r.role||'';r.desc=p.desc||''}else r.title=r.role||''});
   const done=new Set(rows.map(r=>r.ek).filter(Boolean));
   rows.notTaken=staff.filter(p=>!done.has(ekey(p.email)));
   renderStaff(staff);
@@ -2068,6 +2075,42 @@ function renderMine(rows,pairs){
   <div id="mgrlist">${scored.map((x,i)=>mgrCard(x.r,me,pairs,i)).join('')}</div>`;
 }
 
+
+const VNOTE={all:'The whole company: its combined profile, how the team leans, what would balance it, and how to manage the team.',people:'Every employee at a glance, then each person\'s full results, job title and description, and how to manage them.',mine:'Compares your own results with the company and with each person, so the advice fits how you lead.'};
+function renderPeople(rows){
+  const sorted=rows.slice().sort((a,b)=>a.name.localeCompare(b.name));P1.pplRows=sorted;
+  const W=(r,a,b)=>r.wg?r.wg.slice(a,b).map(o=>WGT[o.k].n).join(', '):'—';
+  return `<h2>Employee overview</h2><p class="note">${sorted.length} ${sorted.length===1?'person':'people'} with results. Click a name to see their full results below.</p>
+  <div class="ppltbl"><table><thead><tr><th>Name</th><th>Position</th><th>Type</th><th>Geniuses</th><th>Frustrations</th><th>Taken</th></tr></thead><tbody>
+  ${sorted.map((r,i)=>`<tr><td><button class="pplpick" data-i="${i}">${escH(r.name)}</button></td><td>${escH(r.title||'Not listed')}</td><td><b>${escH(r.type)}</b> <span class="note">${escH(T[r.type.slice(0,4)]?T[r.type.slice(0,4)][0]:'')}</span></td><td>${W(r,0,2)}</td><td>${W(r,4,6)}</td><td>${new Date(r.date).toLocaleDateString()}</td></tr>`).join('')}
+  </tbody></table></div>
+  <h2 id="pplhead">Employee results</h2>
+  <label class="p1lab">Show results for <select id="pplsel">${sorted.map((r,i)=>`<option value="${i}">${escH(r.name)}</option>`).join('')}</select></label>
+  <div id="pplbody"></div>`;
+}
+function personResults(r,pairs){
+  const t4=r.type.slice(0,4),fifth=r.type.slice(-1),t=T[t4],p=PB[t4],sc=fromPcts(r.pcts),li=a=>'<ul>'+a.map(x=>'<li>'+escH(x)+'</li>').join('')+'</ul>';
+  const close=sc.filter(x=>Math.abs(x.pct-50)<10).map(x=>x.s.a+'/'+x.s.b);
+  const bars=sc.map(x=>`<div class="bar"><div class="lab"><span><b>${x.s.a}</b> ${x.s.an}</span><span>${x.s.bn} <b>${x.s.b}</b></span></div><div class="track"><div class="mid"></div><div class="dot" style="left:${100-x.pct}%;background:${x.s.c}"></div></div><div class="note">${fmt(x.s,x.pct)} · ${x.str} preference${x.flip?' · close call':''}</div></div>`).join('');
+  const code=a=>S.map((s2,i)=>a[i]>=50?s2.a:s2.b).join('');
+  const sets=r.parts&&r.parts.cw?`<div class="card"><h3>Type in each setting</h3><div class="codes">${[['At work','cw'],['Personal life','cl'],['Under pressure','cs']].map(([n,k])=>`<div><span class="note">${n}</span><b>${code(r.parts[k])}</b></div>`).join('')}</div></div>`:'';
+  const wg=r.wg?`<div class="card"><h3>Working Genius</h3>${r.wg.map((o,i)=>{const c=i<2?'g':i>3?'f':'c',lab=i<2?'Genius':i>3?'Frustration':'Competency';return `<div class="wgrow ${c}"><span class="n">${i+1}</span><span class="nm">${WGT[o.k].n}<small>${lab}</small></span><span class="wgb"><i style="width:${Math.max(o.pct,2)}%"></i></span><span class="pct">${o.pct}%</span></div>`}).join('')}</div>`:'<div class="card"><p class="note">No Working Genius results yet.</p></div>';
+  return `<div class="card mine"><h2 style="margin-top:0">${escH(r.name)} · ${escH(r.type)}</h2>
+  ${r.title?`<p><b>Position:</b> ${escH(r.title)}</p>`:''}${r.desc?`<p class="note"><b>Job description:</b> ${escH(r.desc)}</p>`:''}
+  ${t?`<h3>${escH(t[0])}${fifth==='C'?', calm under pressure':', stress-aware'}</h3><p>${escH(THEY(t[1]+' '+(L[fifth]?L[fifth].core:'')))}</p>`:''}</div>
+  <div class="grid2">${t?`<div class="card"><h3>Strengths</h3><p>${escH(THEY(t[2]))}</p>${p?`<p>${escH(THEY(p.best))}</p>`:''}</div><div class="card"><h3>Watch for</h3><p>${escH(THEY(t[3]))}</p>${p?li(p.blind.map(THEY)):''}</div>`:''}</div>
+  <div class="card"><h3>Scores</h3><div class="bars">${bars}</div>${close.length?`<p class="note">Close calls: ${close.join(', ')}. These letters could flip on a retake.</p>`:''}</div>
+  ${sets}${wg}
+  ${p?`<div class="grid2"><div class="card"><h3>How to work with them</h3><p>${escH(p.talk)}</p><p><b>Feedback:</b> ${escH(THEY(p.feedback))}</p></div><div class="card"><h3>Under pressure</h3><p><b>Signs:</b> ${escH(THEY(p.stress.looks))}</p><p><b>What helps them reset:</b> ${escH(p.stress.reset.join('; ').toLowerCase())}.</p></div></div>`:''}
+  <h3>Manager notes</h3>${mgrCard(r,null,pairs,0)}
+  <p class="note">Taken ${new Date(r.date).toLocaleDateString()} · ${r.mode==='ctx3'?'best of three':'basic test'}. For team development only.</p>`;
+}
+function wirePeople(rows,pairs){
+  const show=i=>{const r=P1.pplRows[i];if(!r)return;$('pplsel').value=i;$('pplbody').innerHTML=personResults(r,pairs)};
+  $('pplsel').onchange=()=>show(+$('pplsel').value);
+  document.querySelectorAll('.pplpick').forEach(b=>b.onclick=()=>{show(+b.dataset.i);$('pplhead').scrollIntoView({behavior:'smooth'})});
+  show(0);
+}
 function renderDash(rows){
   const n=rows.length,B=$('dashbody');P1.dashRows=rows;const mode=P1.dashMode||'all';
   if(!n){B.innerHTML='<p>No one has saved results yet.</p>';return}
@@ -2090,6 +2133,7 @@ function renderDash(rows){
     const watch=[2,3].filter(strong);
     pairs.push({a,b,cover,watch})}
   if(mode==='mine'){B.innerHTML=renderMine(rows,pairs);mgrSearch();return}
+  if(mode==='people'){B.innerHTML=renderPeople(rows);wirePeople(rows,pairs);return}
   const comp=pairs.filter(p=>p.cover.length).sort((x,y)=>y.cover.length-x.cover.length).slice(0,8);
   const watch=pairs.filter(p=>p.watch.length).sort((x,y)=>y.watch.length-x.watch.length).slice(0,8);
   const W2=(r)=>gen(r).map(k=>WGT[k].n).join(' + ')||'no Working Genius yet';
@@ -2154,7 +2198,7 @@ $('staffsave').onclick=async()=>{
 };
 $('dashbtn').onclick=openDash;
 function mgrSearch(){const i=$('mgrfind');if(!i)return;i.oninput=()=>{const q=i.value.trim().toLowerCase();document.querySelectorAll('#mgrlist .mgr').forEach(d=>{d.style.display=!q||d.querySelector('summary').textContent.toLowerCase().includes(q)?'':'none'})}}
-$('dashview').onclick=e=>{const b=e.target.closest('button');if(!b)return;P1.dashMode=b.dataset.v;document.querySelectorAll('#dashview button').forEach(x=>x.setAttribute('aria-selected',x===b));$('dashviewnote').textContent=b.dataset.v==='mine'?'Compares your own results with the company and with each person, so the advice fits how you lead.':'The whole company: how the team leans, what would balance it, and how to manage and develop each person.';if(P1.local)openLocalDash();else if(P1.dashRows)renderDash(P1.dashRows)};$('dashback').onclick=goHome;$('dashdims').innerHTML=dimCards(null);$('dashwgdims').innerHTML=wgCards(null,null);$('dashrefresh').onclick=openDash;
+$('dashview').onclick=e=>{const b=e.target.closest('button');if(!b)return;P1.dashMode=b.dataset.v;document.querySelectorAll('#dashview button').forEach(x=>x.setAttribute('aria-selected',x===b));$('dashviewnote').textContent=VNOTE[b.dataset.v]||VNOTE.all;if(P1.local)openLocalDash();else if(P1.dashRows)renderDash(P1.dashRows)};$('dashback').onclick=goHome;$('dashdims').innerHTML=dimCards(null);$('dashwgdims').innerHTML=wgCards(null,null);$('dashrefresh').onclick=openDash;
 window.__p1init=initCloud;initCloud();
 // ----- PDF report download -----
 window.__setDL=v=>{dlNS=v};
