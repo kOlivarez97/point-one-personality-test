@@ -356,7 +356,7 @@ body.inside header{background:var(--navy)!important}
 <div class="nav"><button class="ghost" id="p1del" hidden>Delete my saved results</button></div>
 <p class="warn" id="p1msg"></p>
 </div>
-<p id="p1none" hidden class="note">When you finish, use <b>Submit to Point One</b> at the end to send your results to Point One. It copies your results and opens a Point One Microsoft Form. Paste them in (Ctrl+V) and click Submit. If the form asks you to sign in, use your Point One Microsoft account (the same one you use for Outlook and Teams).</p>
+<p id="p1none" hidden class="note">When you finish, use <b>Submit to Point One</b> at the end to send your results to Point One. It opens a Point One Microsoft Form with your results already filled in. Just click Submit. If the form asks you to sign in, use your Point One Microsoft account (the same one you use for Outlook and Teams).</p>
 </div>
 <div class="tilesE">
 <div class="tileE"><b>3</b><span>Short parts</span><p>You at work, in your personal life and under pressure.</p></div>
@@ -502,7 +502,7 @@ body.inside header{background:var(--navy)!important}
 <p>Download PDF saves your full report with every chart. Copy results copies your raw answers and timings, so you can paste them into a chat with Claude for detailed feedback.</p>
 <textarea id="out" readonly hidden></textarea>
 <div class="card subbox noprint" id="subbox"><h3>Submit to Point One</h3>
-<p>Click the button. Your results are copied and the Point One form opens. Sign in with your Point One Microsoft account, paste the code (Ctrl+V) and click Submit.</p>
+<p>Click the button. The Point One form opens with your results already filled in. Sign in with your Point One Microsoft account if it asks, then click Submit.</p>
 <p class="note">By submitting, you agree to have your name, role and results saved. Point One uses this test for team development. Results are seen only by managers. They are used to understand team strengths and how we work together, not for hiring, pay, promotion or discipline decisions. Taking part is voluntary.</p>
 <div class="nav"><button class="go" id="subbtn">Submit to Point One</button><span class="note" id="submsg"></span></div>
 <details style="margin-top:8px"><summary class="note">Show what gets submitted</summary><textarea id="subcode" readonly rows="9" style="width:100%;font-size:12px"></textarea></details></div>
@@ -1702,7 +1702,7 @@ $('p1del').onclick=async()=>{
 };
 
 // ----- Microsoft Form route -----
-const FORM_URL='https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=KMa3fE00qkayDGAgZ6J27YQgjHu1cpVEodErmHGdieZUOUc5RFVDNUY5Q1E2MUcyUFhWUE41WUVKRC4u';
+const FORM_URL='https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=KMa3fE00qkayDGAgZ6J27YQgjHu1cpVEodErmHGdieZUOUc5RFVDNUY5Q1E2MUcyUFhWUE41WUVKRC4u',FORM_Q='r3c04cfc62f744d21a143171cf3f1e300';
 const b64u=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const ub64=s=>decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/'))));
 const ck=s=>{let x=7;for(const c of s)x=(x*31+c.charCodeAt(0))>>>0;return (x%65536).toString(16).padStart(4,'0')};
@@ -1720,8 +1720,8 @@ $('subbtn').onclick=async()=>{const c=makeSubmit(),msg=$('submsg');$('subcode').
   if(!c){msg.textContent='Finish the test first.';return}
   let ok=false;try{await navigator.clipboard.writeText(c);ok=true}catch(_){}
   if(!FORM_URL){msg.textContent='The Point One form is not set up yet. Your code is below; please check back soon.';$('subcode').closest('details').open=true;return}
-  window.open(FORM_URL,'_blank','noopener');
-  msg.textContent=ok?'Code copied. Paste it into the form and click Submit.':'Copy the code below, then paste it into the form.';if(!ok)$('subcode').closest('details').open=true};
+  window.open(FORM_URL+'&'+FORM_Q+'='+encodeURIComponent(c),'_blank','noopener');
+  msg.textContent='The form opened with your results filled in. Click Submit there. If the box is empty, paste them in (Ctrl+V)'+(ok?'; they are already copied.':' from the box below.');if(!ok)$('subcode').closest('details').open=true};
 $('formimp').onclick=async()=>{const msg=$('formmsg');
   if(!P1.ready){const n=localText($('formtext').value,'form');msg.textContent=n.ok+' added'+(n.bad?', '+n.bad+' rows could not be read':'')+'.';if(n.ok)openDash();return}
   if(!P1.admin){msg.textContent='Only editors can import.';return}
