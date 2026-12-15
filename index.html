@@ -1721,7 +1721,7 @@ $('subbtn').onclick=async()=>{const c=makeSubmit(),msg=$('submsg');$('subcode').
   let ok=false;try{await navigator.clipboard.writeText(c);ok=true}catch(_){}
   if(!FORM_URL){msg.textContent='The Point One form is not set up yet. Your code is below; please check back soon.';$('subcode').closest('details').open=true;return}
   window.open(FORM_URL+'&'+FORM_Q+'='+encodeURIComponent(c),'_blank','noopener');
-  msg.textContent='The form opened with your results filled in. Click Submit there. If the box is empty, paste them in (Ctrl+V)'+(ok?'; they are already copied.':' from the box below.');if(!ok)$('subcode').closest('details').open=true};
+  msg.textContent='The form opened in a new tab with your results filled in. Click Submit there.'};
 $('formimp').onclick=async()=>{const msg=$('formmsg');
   if(!P1.ready){const n=localText($('formtext').value,'form');msg.textContent=n.ok+' added'+(n.bad?', '+n.bad+' rows could not be read':'')+'.';if(n.ok)openDash();return}
   if(!P1.admin){msg.textContent='Only editors can import.';return}
