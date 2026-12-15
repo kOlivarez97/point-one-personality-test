@@ -1852,7 +1852,17 @@ function openLocalDash(){
   $('viewassel').onchange=()=>openLocalDash();
   document.addEventListener('click',e=>{const a=e.target.closest('a[href="#analytics"]');if(a){e.preventDefault();history.replaceState(null,'','#analytics');openDash();return}
     if(e.target.closest('#homefab,#home,#dashback'))history.replaceState(null,'',location.pathname+location.search)});
-  if(location.hash==='#analytics')setTimeout(()=>{if(!P1.ready)openDash()},0);
+  if(location.hash==='#analytics'){
+    if(window.claude&&window.claude.use){
+      // Claude version: wait for sign-in, then managers get the analytics page, everyone else a note.
+      let n=0;const t=setInterval(()=>{n++;if(!$('p1wait').hidden&&n<60)return;clearInterval(t);
+        if(P1.ready&&P1.admin){openDash();return}
+        history.replaceState(null,'',location.pathname+location.search);
+        const d=document.createElement('div');d.className='card warnbox';d.id='noaccess';
+        d.innerHTML='<h3>Company analysis is for managers</h3><p>This page is only open to Point One managers. You can still take the test and submit your results below.</p>';
+        const box=$('p1box');box.parentNode.insertBefore(d,box)},250);
+    }else setTimeout(()=>{if(!P1.ready)openDash()},0);
+  }
 })();
 // ----- Dashboard -----
 const BAL={E:'outward energy for client contact, meetings and kicking things off',I:'focused deep work, careful listening and thinking before acting',N:'big-picture planning, new ideas and seeing where things are heading',S:'detail accuracy, practical follow-through and proven methods',T:'objective analysis and making tough calls',F:'people sense, team trust and buy-in',J:'planning, structure and meeting deadlines',P:'adapting quickly when plans change',C:'steady, calm heads in a crisis',R:'early risk-spotting and high standards'};
@@ -2252,7 +2262,7 @@ $('pdfbtn').onclick=async()=>{
 }
 
 </script>
-<a class="p1corner" href="https://claude.ai/artifact/3T3db2gZX4exsHouUdUtZd" target="_blank" rel="noopener">Company analysis</a>
+<a class="p1corner" href="https://claude.ai/artifact/3T3db2gZX4exsHouUdUtZd#analytics" target="_blank" rel="noopener">Company analysis</a>
 <style>
 .pbgrid .card.pbx{cursor:pointer;transition:transform .15s,box-shadow .15s;position:relative}
 .pbgrid .card.pbx:hover,.pbgrid .card.pbx:focus-visible{transform:translateY(-2px);box-shadow:0 10px 26px rgba(20,33,90,.14);outline:none}
