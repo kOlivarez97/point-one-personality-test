@@ -104,13 +104,14 @@ section{padding:30px 0}
 .p1lab input{display:block;width:100%;max-width:420px;margin-top:6px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--bg);color:var(--ink)}
 .p1check{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-size:15px}
 .p1check input{width:20px;height:20px;margin-top:3px;flex:none}
+.testphase{background:#fdecec;border:2px solid #c62828;border-left:10px solid #c62828;color:#8b1a1a;border-radius:14px;padding:12px 18px;margin:14px 0}.testphase h3{color:#c62828;margin:0 0 4px}.testphase p{margin:0;color:#8b1a1a}
 .devnote{margin:10px 0 4px;padding:8px 12px;border-left:4px solid #c96f08;border-radius:6px;background:var(--card);font-size:.85em}
 .sumcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:16px 0}.sumcard{text-align:left;font:inherit;color:inherit;background:var(--card);border:2px solid transparent;border-radius:16px;padding:16px;cursor:pointer;border-top:6px solid var(--sc,#6b7fb8)}.sumcard:hover,.sumcard:focus-visible{border-color:currentColor}.sumcard h3{margin:0 0 6px}.sumcard .big{font-size:22px;font-weight:700;display:block;margin-bottom:4px}.sumcard .more{display:block;margin-top:8px;font-size:.9em;opacity:.75}
 details.dsec{margin:14px 0;background:var(--card);border-radius:16px;border-top:6px solid var(--sc,#6b7fb8);padding:0 18px}details.dsec>summary{cursor:pointer;list-style:none;padding:16px 40px 16px 0;position:relative}details.dsec>summary::-webkit-details-marker{display:none}details.dsec>summary h2{margin:0;font-size:1.35em;line-height:1.2}details.dsec>summary .sn{display:block;margin-top:4px;opacity:.8}details.dsec>summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:1.6em;font-weight:700;line-height:1}details.dsec[open]>summary::after{content:"\2212"}details.dsec[open]{padding-bottom:16px}details.dsec:hover{box-shadow:0 0 0 2px currentColor inset}details.dsec[open]:hover{box-shadow:none}
 #sec-person{--sc:#3f6e9a}#sec-lean{--sc:#6b7fb8}#sec-wg{--sc:#e98b0c}#sec-bal{--sc:#c96f08}#sec-pairs{--sc:#e98b0c}#sec-watch{--sc:#c08a2e}#sec-team{--sc:#3f6e9a}#sec-mgr{--sc:#c08a2e}#sec-people{--sc:#6b7fb8}#sec-taken{--sc:#7a7f8c}
 .histtbl table{width:100%;border-collapse:collapse}.histtbl td,.histtbl th{padding:6px 8px;text-align:left;border-bottom:1px solid rgba(127,127,127,.2)}.histtbl tr.cur td{font-weight:700}
 .dstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:16px 0}
-.dstats div{background:var(--card);border-radius:14px;padding:14px}
+.dstats div{background:var(--card);border-radius:14px;padding:14px;border-left:8px solid var(--dc,#6b7fb8)}.dstats div:nth-child(1){--dc:#6b7fb8}.dstats div:nth-child(2){--dc:#e98b0c}.dstats div:nth-child(3){--dc:#1aa39a}.dstats div:nth-child(4){--dc:#3f6e9a}.dstats b{color:var(--dc)}
 .dstats b{display:block;font-size:30px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
 .chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px}
@@ -2153,7 +2154,7 @@ function wirePeople(rows,pairs){
 const TEST_PHASE=true;
 function phaseRows(all){
   const test=all.filter(r=>r.batch==='test'),bar=$('phasebar');let rows=all;
-  if(TEST_PHASE)bar.innerHTML='<div class="card warnbox"><h3>Testing phase</h3><p>Every result here is a tester run. When real results start, these will be moved to a separate tester batch so the company results only use real submissions.</p></div>';
+  if(TEST_PHASE)bar.innerHTML='<div class="testphase"><h3>Testing phase</h3><p>Every result here is a tester run. When real results start, these will be moved to a separate tester batch so the company results only use real submissions.</p></div>';
   else{rows=P1.batchView?test:all.filter(r=>r.batch!=='test');rows.notTaken=all.notTaken;
     bar.innerHTML=test.length?`<div class="card"><p>${P1.batchView?'<b>Showing the tester batch</b> ('+test.length+'). These are not real results.':'Showing real results only. '+test.length+' tester results are kept separately.'} <button class="ghost" id="batchtog">${P1.batchView?'Back to real results':'View tester batch'}</button></p></div>`:'';
     const b=$('batchtog');if(b)b.onclick=()=>{P1.batchView=!P1.batchView;renderDash(all)}}
