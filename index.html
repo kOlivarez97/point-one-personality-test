@@ -1646,7 +1646,7 @@ function finishRun(){
     save('p1pt-lastctx',{date:now.toISOString(),A:{cw:A.cw,cl:A.cl,cs:A.cs}});
   }
   if(wgDone)o.text+='\n\n'+wgText(load(WGK),sc);
-  viewEntry=null;hist.push(entry);save(H,hist.slice(-30));drop(K);
+  viewEntry=null;hist.push(entry);save(H,hist);drop(K);
   $('cloudmsg').textContent='';cloudSave(entry,wgNew||load(WGK));
   report(sc,o);
 }
