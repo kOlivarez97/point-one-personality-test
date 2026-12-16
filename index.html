@@ -1716,7 +1716,7 @@ function makeSubmit(){const c=makeCode();if(!c)return '';const e=latest(),t4=e.t
   const tg=(($('subtag')||{}).value||'').trim();
   return ['POINT ONE PERSONALITY TEST RESULTS',window.__msName?'Name: '+window.__msName+(window.__msEmail?' ('+window.__msEmail+')':''):'',tg?'Tag: '+tg:'','Type: '+e.type+(T[t4]?' ('+T[t4][0]+(fifth==='C'?', calm under pressure':', stress-aware')+')':''),'Scores: '+sc.join(' | '),'Working Genius: '+wgl,
     T[t4]?'Strengths: '+T[t4][2]:'',T[t4]?'Watch for: '+T[t4][3]:'',p?'At their best: '+THEY(p.best):'',p?'How to work with them: '+p.talk:'',
-    'Taken: '+new Date(e.date).toLocaleDateString()+' ('+(e.mode==='ctx3'?'best of three':'basic test')+')','Code (for the dashboard import): '+c].filter(Boolean).join('\n')}
+    'Taken: '+new Date(e.date).toLocaleString([],{dateStyle:'short',timeStyle:'short'})+' ('+(e.mode==='ctx3'?'best of three':'basic test')+')','Code (for the dashboard import): '+c].filter(Boolean).join('\n')}
 function readCode(s){const m=String(s).match(/P1PT1\.([A-Za-z0-9_-]+)\.([0-9a-f]{4})/);if(!m||ck(m[1])!==m[2])return null;try{const o=JSON.parse(ub64(m[1]));return Array.isArray(o.p)&&o.p.length===5&&o.t?o:null}catch(_){return null}}
 $('subbtn').onclick=async()=>{const c=makeSubmit(),msg=$('submsg');$('subcode').value=c;
   if(!c){msg.textContent='Finish the test first.';return}
