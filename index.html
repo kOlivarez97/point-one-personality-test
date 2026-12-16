@@ -504,6 +504,7 @@ body.inside header{background:var(--navy)!important}
 <div class="card subbox noprint" id="subbox"><h3>Submit to Point One</h3>
 <p>Click the button. The Point One form opens with your results already filled in. Sign in with your Point One Microsoft account if it asks, then click Submit.</p>
 <p class="note">By submitting, you agree to have your name, role and results saved. Point One uses this test for team development. Results are seen only by managers. They are used to understand team strengths and how we work together, not for hiring, pay, promotion or discipline decisions. Taking part is voluntary.</p>
+<label class="p1lab">Tag (optional)<input id="subtag" maxlength="40" placeholder="For example: Tester 2 or Round 2"></label>
 <div class="nav"><button class="go" id="subbtn">Submit to Point One</button><span class="note" id="submsg"></span></div>
 <details style="margin-top:8px"><summary class="note">Show what gets submitted</summary><textarea id="subcode" readonly rows="9" style="width:100%;font-size:12px"></textarea></details></div>
 <p class="note" id="cloudmsg" style="font-weight:700"></p>
@@ -1712,7 +1713,8 @@ function makeSubmit(){const c=makeCode();if(!c)return '';const e=latest(),t4=e.t
   const sc=S.map((s,i)=>{const p=e.pcts[i];return (p>=50?s.a+' '+s.an:s.b+' '+s.bn)+' '+(p>=50?p:100-p)+'%'});
   let wgl='not taken';try{const g=load(WGK);if(g){const r=wgScore(g);wgl='Geniuses: '+r.slice(0,2).map(o=>WGT[o.k].n).join(', ')+'. Frustrations: '+r.slice(4).map(o=>WGT[o.k].n).join(', ')}}catch(_){}
   const p=PB[t4];
-  return ['POINT ONE PERSONALITY TEST RESULTS',window.__msName?'Name: '+window.__msName+(window.__msEmail?' ('+window.__msEmail+')':''):'','Type: '+e.type+(T[t4]?' ('+T[t4][0]+(fifth==='C'?', calm under pressure':', stress-aware')+')':''),'Scores: '+sc.join(' | '),'Working Genius: '+wgl,
+  const tg=(($('subtag')||{}).value||'').trim();
+  return ['POINT ONE PERSONALITY TEST RESULTS',window.__msName?'Name: '+window.__msName+(window.__msEmail?' ('+window.__msEmail+')':''):'',tg?'Tag: '+tg:'','Type: '+e.type+(T[t4]?' ('+T[t4][0]+(fifth==='C'?', calm under pressure':', stress-aware')+')':''),'Scores: '+sc.join(' | '),'Working Genius: '+wgl,
     T[t4]?'Strengths: '+T[t4][2]:'',T[t4]?'Watch for: '+T[t4][3]:'',p?'At their best: '+THEY(p.best):'',p?'How to work with them: '+p.talk:'',
     'Taken: '+new Date(e.date).toLocaleDateString()+' ('+(e.mode==='ctx3'?'best of three':'basic test')+')','Code (for the dashboard import): '+c].filter(Boolean).join('\n')}
 function readCode(s){const m=String(s).match(/P1PT1\.([A-Za-z0-9_-]+)\.([0-9a-f]{4})/);if(!m||ck(m[1])!==m[2])return null;try{const o=JSON.parse(ub64(m[1]));return Array.isArray(o.p)&&o.p.length===5&&o.t?o:null}catch(_){return null}}
