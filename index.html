@@ -1848,7 +1848,7 @@ function openLocalDash(){
   const byKey={};staff.forEach(p=>byKey[ekey(p.email)]=p);
   rows.forEach(r=>{let p=r.ek&&byKey[r.ek];if(!p&&r.name){p=staffByName(staff,r.name);if(p){r.ek=ekey(p.email);r.email=p.email}}if(p){r.name=p.name||r.name;r.title=p.title||'';r.desc=p.desc||''}else r.title='';if(!r.name)r.name=r.email?r.email.split('@')[0].replace(/[._]/g,' ').replace(/\b\w/g,c=>c.toUpperCase()):'Someone';if(r.tag)r.name+=' ('+r.tag+')'});
   {const by={},keep=[];rows.forEach(r=>{if(!r.ek||r.tag){keep.push(r);return}if(!by[r.ek]||by[r.ek].date<r.date)by[r.ek]=r});rows=keep.concat(Object.values(by))}
-  const done=new Set(rows.map(r=>r.ek).filter(Boolean));rows.notTaken=staff.filter(p=>!done.has(ekey(p.email)));
+  const done=new Set(rows.map(r=>r.email?ekey(r.email):r.ek).filter(Boolean));rows.notTaken=staff.filter(p=>!done.has(ekey(p.email)));
   rows.sort((a,b)=>a.name.localeCompare(b.name));
   const mine=P1.dashMode==='mine',sel=$('viewassel'),prev=sel.value;
   const opts=rows.slice();const m=meRow();if(m&&!rows.some(r=>r.date===m.date&&r.type===m.type))opts.unshift(m);
@@ -1897,8 +1897,8 @@ async function openDash(){
   let staff=[];try{const s=await P1.db.doc('roster/all').get();if(s.exists)staff=s.data().rows||[]}catch(e){}
   P1.staffList=staff;
   const byKey={};staff.forEach(p=>byKey[ekey(p.email)]=p);
-  rows.forEach(r=>{let p=r.ek&&byKey[r.ek];if(!p&&r.name){p=staffByName(staff,r.name);if(p)r.ek=ekey(p.email)}if(p){r.name=p.name||r.name;r.title=p.title||r.role||'';r.desc=p.desc||''}else r.title=r.role||''});
-  const done=new Set(rows.map(r=>r.ek).filter(Boolean));
+  rows.forEach(r=>{let p=(r.ek&&byKey[r.ek])||(r.email&&byKey[ekey(r.email)]);if(!p&&r.name){p=staffByName(staff,r.name);if(p)r.ek=ekey(p.email)}if(p){r.name=p.name?p.name+(r.tag?' ('+r.tag+')':''):r.name;r.title=p.title||r.role||'';r.desc=p.desc||''}else r.title=r.role||''});
+  const done=new Set(rows.map(r=>r.email?ekey(r.email):r.ek).filter(Boolean));
   rows.notTaken=staff.filter(p=>!done.has(ekey(p.email)));
   renderStaff(staff);
   rows.sort((a,b)=>a.name.localeCompare(b.name));
@@ -2237,12 +2237,12 @@ function renderDash(allRows){
   ${sec('sec-pairs','Who works well together',`<p class="note">Pairs where one person's Genius covers the other's Frustration. They tend to hand work off well.</p>${comp.length?comp.map(p=>`<div class="card"><p><b>${escH(p.a.name)}</b> + <b>${escH(p.b.name)}</b>: cover each other on ${p.cover.map(k=>WGT[k].n).join(', ')}.</p></div>`).join(''):'<p>Not enough Working Genius results yet.</p>'}`)}
   ${sec('sec-watch','Pairs to set expectations with',`<p class="note">Strongly opposite styles on deciding (T/F) or planning (J/P). Not a problem, just a place to agree up front on how you will decide and how you will plan.</p>
   ${watch.length?watch.map(p=>`<div class="card"><p><b>${escH(p.a.name)}</b> (${escH(p.a.type)}) and <b>${escH(p.b.name)}</b> (${escH(p.b.type)}): ${p.watch.map(i=>i===2?'one leads with logic, the other with people':'one plans ahead, the other adapts as they go').join('; ')}.</p></div>`).join(''):'<p>No strongly opposite pairs right now.</p>'}`)}
-  ${staffN?`<h2>Who has taken it</h2><p><b>${n} of ${staffN}</b> people on the staff list have saved results.</p>${nt.length?`<p class="note">Not yet: ${nt.map(p=>escH(p.name)).join(', ')}</p>`:''}`:''}
   ${sec('sec-team','Teams',`<p class="note">People are grouped into teams by job title. Click a team to see its mix, strengths, gaps and what its work asks for.</p>${teamCards(rows)}<h3>By job title</h3><div class="grid2">${roleHTML}</div>`)}
   ${sec('sec-mgr','How to manage this team',`<div class="card">${'<ul>'+teamMgr(rows).map(t=>'<li>'+t+'</li>').join('')+'</ul>'}</div>`)}
-  <h2>People: strengths, weaknesses and how to manage and develop them</h2><p class="note">Click a name to open. Built from each person's type, Working Genius and job title. Skill, experience and interest matter more than type.</p>
-  <input class="mgrfind" id="mgrfind" placeholder="Search by name or role">
-  <div id="mgrlist">${rows.map(r=>mgrCard(r,null,pairs)).join('')}</div>`;
+  ${sec('sec-people','People: strengths, weaknesses and how to manage and develop them',`<p class="note">Click a name to open. Built from each person's type, Working Genius and job title. Skill, experience and interest matter more than type.</p>
+  <input class="mgrfind" id="mgrfind" data-hide="1" placeholder="Search by name, role or type"><p class="note" id="mgrhint">Type a name, job title or type to see their card. To browse everyone, use the Employee profiles tab.</p>
+  <div id="mgrlist">${rows.map(r=>mgrCard(r,null,pairs)).join('')}</div>`)}
+  ${staffN?sec('sec-taken','Who has taken it',`<p><b>${staffN-nt.length} of ${staffN}</b> people on the staff list have taken it${n>staffN-nt.length?` (${n} results in all)`:''}.</p>${nt.length?`<p class="note">Not yet: ${nt.map(p=>escH(p.name)).join(', ')}</p>`:''}`,(staffN-nt.length)+' of '+staffN):''}`;
   mgrSearch();
   B.querySelectorAll('.sumcard').forEach(b=>b.onclick=()=>{const d=$(b.dataset.go);if(d){d.open=true;d.scrollIntoView({behavior:'smooth'})}});
   $('dashcopy').onclick=()=>{const txt=['POINT ONE TEAM PERSONALITY SUMMARY (team development only)',new Date().toLocaleString(),'People: '+n,'',
@@ -2278,7 +2278,7 @@ $('staffsave').onclick=async()=>{
   finally{$('staffsave').disabled=false}
 };
 $('dashbtn').onclick=openDash;
-function mgrSearch(){const i=$('mgrfind');if(!i)return;i.oninput=()=>{const q=i.value.trim().toLowerCase();document.querySelectorAll('#mgrlist .mgr').forEach(d=>{d.style.display=!q||d.querySelector('summary').textContent.toLowerCase().includes(q)?'':'none'})}}
+function mgrSearch(){const i=$('mgrfind');if(!i)return;const hide=!!i.dataset.hide;i.oninput=()=>{const q=i.value.trim().toLowerCase();let c=0;document.querySelectorAll('#mgrlist .mgr').forEach(d=>{const on=q?d.querySelector('summary').textContent.toLowerCase().includes(q):!hide;d.style.display=on?'':'none';if(on)c++});const h=$('mgrhint');if(h)h.textContent=q?(c?c+' '+(c===1?'match':'matches')+'.':'No one matches that.'):'Type a name, job title or type to see their card. To browse everyone, use the Employee profiles tab.'};i.oninput()}
 $('dashview').onclick=e=>{const b=e.target.closest('button');if(!b)return;P1.dashMode=b.dataset.v;document.querySelectorAll('#dashview button').forEach(x=>x.setAttribute('aria-selected',x===b));$('dashviewnote').textContent=VNOTE[b.dataset.v]||VNOTE.all;if(P1.local)openLocalDash();else if(P1.dashRows)renderDash(P1.dashRows)};$('dashback').onclick=goHome;$('dashdims').innerHTML=dimCards(null);$('dashwgdims').innerHTML=wgCards(null,null);$('dashrefresh').onclick=openDash;
 window.__p1init=initCloud;initCloud();
 // ----- PDF report download -----
