@@ -124,6 +124,7 @@ section{padding:30px 0}
 #stafftext{width:100%;min-height:160px;font:14px/1.5 ui-monospace,monospace;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink)}
 #dash .card{margin:10px 0}
 .card{background:var(--card);border-radius:16px;padding:18px}
+.myres{margin-top:14px;display:grid;gap:8px;max-width:620px}.myres h3{margin:0 0 4px}.myres .rrow{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);color:inherit;border:2px solid transparent;border-radius:14px;padding:12px 16px;cursor:pointer;font:inherit}.myres .rrow:hover,.myres .rrow:focus-visible{border-color:currentColor}.myres .rrow b{font-size:1.05em}.myres .rrow small{opacity:.75}
 .card h3{margin-bottom:6px}
 .qual li{margin:6px 0}
 .ok{color:#3b5bab}.warn{color:#c96f08}
@@ -368,7 +369,8 @@ body.inside header{background:var(--navy)!important}
 <div class="mode" style="--c:#6b7fb8;--b:#14215a"><h2>Taking the test</h2><span class="meta">3 parts of 43 questions · about 16 minutes</span><p>Three short tests: you at work, in your personal life and under pressure, with Working Genius questions mixed in. They are compiled into one report that shows your type and Working Genius in each setting, the three parts of every letter, and feedback for each area of life.</p><button class="go" data-mode="ctx3">Start the test</button></div>
 </div>
 <p class="note" style="margin-top:14px">Go with your first reaction and answer for how you usually are. Number keys answer, Backspace goes back. Progress is kept in this browser if you leave.</p>
-<div class="nav" style="margin-top:14px"><button class="ghost" id="resume" hidden>Resume where I left off</button><button class="ghost" id="last" hidden>See my last report</button></div>
+<div class="nav" style="margin-top:14px"><button class="ghost" id="resume" hidden>Resume where I left off</button><button class="ghost" id="last" hidden>See my results</button></div>
+<div id="myres" class="myres" hidden></div>
 <h3 style="margin-top:30px">What it measures</h3>
 <div class="dims" id="dims"></div>
 <h3 style="margin-top:26px">The six Working Geniuses</h3>
@@ -1202,7 +1204,7 @@ function pick(v){
 $('scale').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.v)});
 $('back').onclick=()=>{if(run.pos){run.pos--;show()}};
 $('restart').onclick=()=>start(run.mode,true);
-function goHome(){try{const d=$('dimdlg');if(d.open)d.close()}catch(e){}view('intro');$('resume').hidden=!load(K);$('last').hidden=!(latest()||load(WGK));scrollTo(0,0)}
+function goHome(){try{const d=$('dimdlg');if(d.open)d.close()}catch(e){}view('intro');$('resume').hidden=!load(K);$('last').hidden=!(latest()||load(WGK));if(!$('myres').hidden)myResults();scrollTo(0,0)}
 $('home').onclick=goHome;$('homefab').onclick=goHome;
 $('menu2').onclick=goHome;
 document.addEventListener('keydown',e=>{if($('quiz').style.display!=='block')return;const n=UI[KIND[run.stages[run.si]]].sizes.length;
@@ -1644,25 +1646,32 @@ function finishRun(){
     save('p1pt-lastctx',{date:now.toISOString(),A:{cw:A.cw,cl:A.cl,cs:A.cs}});
   }
   if(wgDone)o.text+='\n\n'+wgText(load(WGK),sc);
-  hist.push(entry);save(H,hist.slice(-12));drop(K);
+  viewEntry=null;hist.push(entry);save(H,hist.slice(-30));drop(K);
   $('cloudmsg').textContent='';cloudSave(entry,wgNew||load(WGK));
   report(sc,o);
 }
 // Re-open the newest saved report
-function showLast(){
-  const l=latest();if(!l)return null;
+let viewEntry=null;
+function showLast(pick){
+  const l=pick||latest();if(!l)return null;viewEntry=pick||null;
   const la=load(LA),a=la&&la.date===l.date?la.ans:null;
   const note='Saved result from '+new Date(l.date).toLocaleString()+': '+l.type+' ['+l.pcts.join(',')+']. Take a test again to get a fresh copyable block with every answer.';
-  if(l.mode==='best3'&&l.parts){const m=compile(l.parts),sc=fromPcts(l.pcts);sc.forEach((x,i)=>{x.flip=x.flip||m.votes[i]<3;x.src=m.votes[i]+' of 3 tests agree'});report(sc,{label:'Your last result · best of three',ans:a,quality:a?quality(score(a),a):null,multi:oldMulti(l.parts,m),text:note});return sc}
+  if(l.mode==='best3'&&l.parts){const m=compile(l.parts),sc=fromPcts(l.pcts);sc.forEach((x,i)=>{x.flip=x.flip||m.votes[i]<3;x.src=m.votes[i]+' of 3 tests agree'});report(sc,{label:(pick?'Your result from '+new Date(l.date).toLocaleString([],{dateStyle:'short',timeStyle:'short'}):'Your last result')+' · best of three',ans:a,quality:a?quality(score(a),a):null,multi:oldMulti(l.parts,m),text:note});return sc}
   if(l.mode==='ctx3'&&l.parts){const m=compileCtx(l.parts,l.pcts),sc=fromPcts(l.pcts);sc.forEach((x,i)=>{x.flip=x.flip||m.votes[i]<3;x.src=m.votes[i]+' of 3 settings agree'});
     const lc=load('p1pt-lastctx'),A=lc&&lc.date===l.date?lc.A:null,items=[...CTX.cw,...CTX.cl,...CTX.cs].filter(q=>q.s>=0),a=A?{...A.cw,...A.cl,...A.cs}:null;
-    report(sc,{label:'Your last result · best of three',ans:a,pitems:items,quality:A?qualityCtx(A):null,multi:ctxMulti(l.parts,m),ctx:{work:fromPcts(l.parts.cw),rel:fromPcts(l.parts.cl),stress:fromPcts(l.parts.cs)},fac:a?facets(items,a):null,text:note});return sc}
-  if(a&&(!l.mode||l.mode==='basic')){const fs=score(a);report(fs,{label:'Your last result · basic test',ans:a,quality:quality(fs,a),text:note});return fs}
+    report(sc,{label:(pick?'Your result from '+new Date(l.date).toLocaleString([],{dateStyle:'short',timeStyle:'short'}):'Your last result')+' · best of three',ans:a,pitems:items,quality:A?qualityCtx(A):null,multi:ctxMulti(l.parts,m),ctx:{work:fromPcts(l.parts.cw),rel:fromPcts(l.parts.cl),stress:fromPcts(l.parts.cs)},fac:a?facets(items,a):null,text:note});return sc}
+  if(a&&(!l.mode||l.mode==='basic')){const fs=score(a);report(fs,{label:(pick?'Your result from '+new Date(l.date).toLocaleString([],{dateStyle:'short',timeStyle:'short'}):'Your last result')+' · basic test',ans:a,quality:quality(fs,a),text:note});return fs}
   const sc=fromPcts(l.pcts);
-  report(sc,{label:'Your last result'+(l.tb?' · includes tie-breaker':''),ans:null,quality:null,text:note});
+  report(sc,{label:(pick?'Your result from '+new Date(l.date).toLocaleString([],{dateStyle:'short',timeStyle:'short'}):'Your last result')+''+(l.tb?' · includes tie-breaker':''),ans:null,quality:null,text:note});
   return sc;
 }
-$('last').onclick=()=>{if(!showLast()&&load(WGK)){view('res');document.querySelectorAll('#res .mb').forEach(e=>e.style.display='none');renderWG(null);$('out').value=wgText(load(WGK),null)}};
+function myResults(){const box=$('myres'),h=(load(H)||[]).slice().reverse();
+  if(!h.length){box.hidden=true;return false}
+  box.innerHTML='<h3>Your results</h3><p class="note" style="margin:0 0 6px">Every test you have taken in this browser, newest first. Click one to open it.</p>'+h.map((e,i)=>{const t4=String(e.type||'').slice(0,4),nm=T[t4]?T[t4][0]:'';
+    return `<button class="rrow" data-i="${i}"><span><b>${escH(e.type)}</b>${nm?' · '+escH(nm):''}<br><small>${e.mode==='ctx3'||e.mode==='best3'?'Best of three':e.mode==='tie'?'Tie-breaker':'Basic test'}${i===0?' · newest':''}</small></span><small>${new Date(e.date).toLocaleString([],{dateStyle:'medium',timeStyle:'short'})}</small></button>`}).join('');
+  box.querySelectorAll('.rrow').forEach(b=>b.onclick=()=>{const e=h[+b.dataset.i];showLast(+b.dataset.i===0?null:e)});
+  box.hidden=false;return true}
+$('last').onclick=()=>{const box=$('myres');if(!box.hidden){box.hidden=true;return}if(myResults())return;if(!showLast()&&load(WGK)){view('res');document.querySelectorAll('#res .mb').forEach(e=>e.style.display='none');renderWG(null);$('out').value=wgText(load(WGK),null)}};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('out').value);$('copied').textContent='Copied. Paste it into the chat.'}catch(e){$('out').select();$('copied').textContent='Select all in the box and copy with Ctrl+C.'}};
 // ===== Point One version: sign-in, consent, saved results, company dashboard =====
 const escH=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1707,9 +1716,9 @@ const FORM_URL='https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=KMa3fE0
 const b64u=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const ub64=s=>decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/'))));
 const ck=s=>{let x=7;for(const c of s)x=(x*31+c.charCodeAt(0))>>>0;return (x%65536).toString(16).padStart(4,'0')};
-function makeCode(){const e=latest();if(!e)return '';let w=null;try{const g=load(WGK);if(g)w=wgScore(g).map(o=>[o.k,o.pct])}catch(_){}
+function makeCode(){const e=viewEntry||latest();if(!e)return '';let w=null;try{const g=load(WGK);if(g)w=wgScore(g).map(o=>[o.k,o.pct])}catch(_){}
   const body=b64u(JSON.stringify({t:e.type,p:e.pcts,m:e.mode||'basic',d:e.date,w}));return 'P1PT1.'+body+'.'+ck(body)}
-function makeSubmit(){const c=makeCode();if(!c)return '';const e=latest(),t4=e.type.slice(0,4),fifth=e.type.slice(-1);
+function makeSubmit(){const c=makeCode();if(!c)return '';const e=viewEntry||latest(),t4=e.type.slice(0,4),fifth=e.type.slice(-1);
   const sc=S.map((s,i)=>{const p=e.pcts[i];return (p>=50?s.a+' '+s.an:s.b+' '+s.bn)+' '+(p>=50?p:100-p)+'%'});
   let wgl='not taken';try{const g=load(WGK);if(g){const r=wgScore(g);wgl='Geniuses: '+r.slice(0,2).map(o=>WGT[o.k].n).join(', ')+'. Frustrations: '+r.slice(4).map(o=>WGT[o.k].n).join(', ')}}catch(_){}
   const p=PB[t4];
