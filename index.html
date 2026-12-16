@@ -104,6 +104,7 @@ section{padding:30px 0}
 .p1lab input{display:block;width:100%;max-width:420px;margin-top:6px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--bg);color:var(--ink)}
 .p1check{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-size:15px}
 .p1check input{width:20px;height:20px;margin-top:3px;flex:none}
+.devnote{margin:10px 0 4px;padding:8px 12px;border-left:4px solid #c96f08;border-radius:6px;background:var(--card);font-size:.85em}
 .sumcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:16px 0}.sumcard{text-align:left;font:inherit;color:inherit;background:var(--card);border:2px solid transparent;border-radius:16px;padding:16px;cursor:pointer;border-top:6px solid var(--sc,#6b7fb8)}.sumcard:hover,.sumcard:focus-visible{border-color:currentColor}.sumcard h3{margin:0 0 6px}.sumcard .big{font-size:22px;font-weight:700;display:block;margin-bottom:4px}.sumcard .more{display:block;margin-top:8px;font-size:.9em;opacity:.75}
 details.dsec{margin:14px 0;background:var(--card);border-radius:16px;border-top:6px solid var(--sc,#6b7fb8);padding:0 18px}details.dsec>summary{cursor:pointer;list-style:none;padding:16px 40px 16px 0;position:relative}details.dsec>summary::-webkit-details-marker{display:none}details.dsec>summary h2{margin:0;font-size:1.35em;line-height:1.2}details.dsec>summary .sn{display:block;margin-top:4px;opacity:.8}details.dsec>summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:1.6em;font-weight:700;line-height:1}details.dsec[open]>summary::after{content:"\2212"}details.dsec[open]{padding-bottom:16px}details.dsec:hover{box-shadow:0 0 0 2px currentColor inset}details.dsec[open]:hover{box-shadow:none}
 #sec-person{--sc:#3f6e9a}#sec-lean{--sc:#6b7fb8}#sec-wg{--sc:#e98b0c}#sec-bal{--sc:#c96f08}#sec-pairs{--sc:#e98b0c}#sec-watch{--sc:#c08a2e}#sec-team{--sc:#3f6e9a}#sec-mgr{--sc:#c08a2e}#sec-people{--sc:#6b7fb8}#sec-taken{--sc:#7a7f8c}
@@ -2227,7 +2228,7 @@ function renderDash(allRows){
   <button class="sumcard" data-go="sec-team" style="--sc:#3f6e9a"><h3>Teams</h3><span class="big">${teamsN} ${teamsN===1?'team':'teams'}</span>Each team's mix, strengths and what its work asks for.<span class="more">See teams ›</span></button>
   </div>`;
   B.innerHTML=`
-  <div class="card warnbox"><h3>For team development only</h3><p>Approved by HR for team development. These results describe preferences people reported about themselves. Use them to understand strengths and how people work together, not to make hiring, placement, pay, promotion or discipline decisions.</p></div>
+  <p class="note devnote"><b>For team development only.</b> Approved by HR. These are self-reported preferences: use them to understand strengths and teamwork, not for hiring, placement, pay, promotion or discipline decisions.</p>
   <div class="dstats"><div><b>${n}</b><span>people with saved results</span></div><div><b>${Object.keys(types).length}</b><span>different types</span></div><div><b>${withWG.length}</b><span>with Working Genius</span></div></div>
   ${sum}
   ${sec('sec-person','Point One as a person',companyPerson(rows,letters))}
