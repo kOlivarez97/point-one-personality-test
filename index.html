@@ -113,9 +113,10 @@ section{padding:30px 0}
 .tcenter{position:sticky;top:10px}.tnode{display:flex;flex-direction:column;gap:4px;align-items:center;text-align:center;border:3px solid #3f6e9a;border-radius:18px;padding:16px 12px;background:var(--card)}.tnode .ccode2{font-size:28px;font-weight:900;color:#e98b0c}.tnode .ghost{margin-top:6px}
 details.tmore>summary{cursor:pointer;font-weight:700;margin:6px 0}
 .mggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-top:12px}.mgcard{background:#f6f7fb;border-radius:12px;padding:12px 14px;border-left:5px solid #6b7fb8}.mgcard h3,.mgcard h4{margin:0 0 4px}.mgcard p{margin:6px 0}.warnline{color:#c62828;font-weight:600}
-.pbars .bar{margin:0 0 10px}.pbars .lab{font-size:13px}.pbars .track{height:8px}.pbars .dot{width:14px;height:14px;margin:-7px 0 0 -7px}.pbars .mini{width:17px;height:17px;margin:-8.5px 0 0 -8.5px;font-size:9.5px}.pbars .note{font-size:12.5px;margin-top:3px}
+.bars.pbars{gap:6px;margin:10px 0}.pbars .bar{margin:0}.pbars .lab{font-size:12.5px}.pbars .lab b{font-size:14px}.pbars .track{height:6px;margin:4px 0 2px}.pbars .dot{width:14px;height:14px;margin:-7px 0 0 -7px}.pbars .mini{width:17px;height:17px;margin:-8.5px 0 0 -8.5px;font-size:9.5px}.pbars .note{font-size:11.5px;margin-top:1px}
 .srchwrap{position:relative;display:inline-block;min-width:min(420px,100%);vertical-align:middle}.srchin{width:100%;font:inherit;font-size:15px;padding:8px 12px;border:2px solid #c9d2e3;border-radius:10px;background:#fff}.srchin:focus{outline:none;border-color:#3f6e9a}.srchsug{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:30;background:#fff;border:1px solid #c9d2e3;border-radius:10px;box-shadow:0 8px 24px rgba(20,30,60,.15);max-height:320px;overflow:auto;padding:4px}.srchsug button{display:block;width:100%;text-align:left;font:inherit;font-size:14px;font-weight:400;background:none;border:0;border-radius:8px;padding:7px 10px;cursor:pointer;color:inherit}.srchsug button small{color:#6b7280;margin-left:6px}.srchsug button.on,.srchsug button:hover{background:#eef2fa}.srchsug .none{padding:8px 10px;color:#6b7280}
 .rrow.mpick.on{outline:2px solid #3f6e9a;background:#eef2fa}
+.pdk .wgrow{grid-template-columns:1.4em minmax(0,8em) minmax(0,1fr) 3em;gap:8px;margin:0 0 4px;font-size:14px}.pdk .wgrow .nm small{font-size:11.5px}.pdk .wgrow .wgb{height:9px}.pdk .wgrow .pct{font-size:13px}
 .pdk{cursor:pointer;transition:box-shadow .15s,transform .15s}.pdk:hover{box-shadow:0 0 0 2px #3f6e9a;transform:translateY(-1px)}.pdmore{float:right;font-size:13px;font-weight:600;color:#3f6e9a}
 .pdeep h3{margin:16px 0 6px;color:#1b2a55}.pdeep ul{margin:4px 0;padding-left:20px}.pdeep li{margin:4px 0}.pdl{background:#f6f7fb;border-radius:10px;padding:8px 12px;margin:8px 0}.pdl p{margin:4px 0}
 .devnote{margin:10px 0 4px;padding:8px 12px;border-left:4px solid #c96f08;border-radius:6px;background:var(--card);font-size:.85em}
@@ -2025,7 +2026,7 @@ const ROLES=[
 const SUP={E:'pair them with someone outgoing for customer-facing parts, and give them prep time',I:'protect some quiet focus time for them',N:'invite them into planning and improvement work',S:'give them checklists, templates and a second set of eyes on details',T:'give them clear criteria for tough calls',F:'pair them with someone who keeps the people side in view',J:'give them a simple schedule and checkpoints',P:'leave room for change and set only the firm deadlines that matter'};
 const OPP={E:'I',I:'E',N:'S',S:'N',T:'F',F:'T',J:'P',P:'J',C:'R',R:'C'};
 const SUBJ=/^(are|go|get|take|may|can|do|have|feel|say|need|will|would|remember|read|notice|see|stay|work|start|lose|want|look|seem|bring|make|push|hold|keep|care|think|lead|set|move|act|thrive|shine|respond|withdraw|overthink|scatter|argue|overcommit|overwork|replay|double|treat|come|give|tend|like|love|prefer|might|should|could|were|was|connect|question|build|plan|organize|underestimate|cut|raise|figure|fix|untangle|know|turn|also|still|just|simply|often|usually|quietly|suddenly|pull|hear|enjoy|understand|underestimate|decide|believe|mean|said|got|had|did|went|felt|ask|try|let|spend|play|talk|finish|start|end|use)$/i;
-const THEY=s=>String(s).replace(/\b(you're|You're)\b/g,m=>m[0]==='Y'?"They're":"they're").replace(/\b(Y|y)ourselves\b/g,(m,c)=>c==='Y'?'Themselves':'themselves').replace(/\b(Y|y)ourself\b/g,(m,c)=>c==='Y'?'Themselves':'themselves').replace(/\b(Y|y)ours\b/g,(m,c)=>c==='Y'?'Theirs':'theirs').replace(/\b(Y|y)our\b/g,(m,c)=>c==='Y'?'Their':'their').replace(/\b(Y|y)ou\b(\s+)(\w+)/g,(m,c,sp,w)=>(c==='Y'||SUBJ.test(w)?(c==='Y'?'They':'they'):'them')+sp+w).replace(/\byou\b/g,'them').replace(/\bYou\b/g,'They');
+const THEY=s=>String(s).replace(/\b(you're|You're)\b/g,m=>m[0]==='Y'?"They're":"they're").replace(/\b(Y|y)ourselves\b/g,(m,c)=>c==='Y'?'Themselves':'themselves').replace(/\b(Y|y)ourself\b/g,(m,c)=>c==='Y'?'Themselves':'themselves').replace(/\b(Y|y)ours\b/g,(m,c)=>c==='Y'?'Theirs':'theirs').replace(/\b(Y|y)our\b/g,(m,c)=>c==='Y'?'Their':'their').replace(/\byou\s+(don't|didn't|can't|won't|aren't|haven't|isn't|may|might|could|would|should|will|do|did|can|need|want|feel|think|tend|often|usually|also|still|already|really|just|notice|see|care|prefer|like|love|enjoy|get|have|bring|make|spot|take)\b/g,'they $1').replace(/\b(before|after|when|whenever|if|until|while|because|so|that|where|as|once|unless|than|what|how|and|but)\s+you\b/g,'$1 they').replace(/\b(Y|y)ou\b(\s+)(\w+)/g,(m,c,sp,w)=>(c==='Y'||SUBJ.test(w)?(c==='Y'?'They':'they'):'them')+sp+w).replace(/\byou\b/g,'them').replace(/\bYou\b/g,'They');
 const PBF3={R:'They feel stress strongly (R). Watch for early signs like poor sleep, a short temper or pulling away. Small daily resets help them more than waiting for a big break.',C:'They stay calm under pressure (C), so they may not notice stress building in themselves or others, and may not tell you when they are stretched. Ask directly during hard weeks.'};
 function roleOf(t){const s=' '+(t||'').toLowerCase()+' ';return ROLES.find(r=>r.m.some(w=>s.includes(w)))||null}
 function roleBreak(r){
@@ -2185,9 +2186,25 @@ function openPDeep(r,k){
     +(close.length?sec('Close calls',li(close.map(x=>'<b>'+S[x.i].a+'/'+S[x.i].b+'</b> is nearly even, so they can show either side depending on the situation. Do not box them in on this one.'))):'');
   }
   if(k==='scores'||k==='settings'){
-    h=sec('Each letter, explained',lets.map(x=>'<div class="pdl"><b>'+lname(x)+'</b> <span class="note">'+STRW(x.d)+' ('+Math.max(r.pcts[x.i],100-r.pcts[x.i])+'%)</span><p>'+TH(L[x.l].core)+'</p><p><b>Manage them:</b> '+escH(MGL[x.l])+'</p><p><b>Develop them:</b> '+escH(DVL[x.l])+'</p></div>').join(''))
+    const v=P1.viewer&&P1.viewer!==r?P1.viewer:null;
+    const MKEY=['meet','comm','decide','plan','stress'];
+    h=(k==='scores'?'<p class="note">How to read the scores: 50% is the middle. 50 to 59% is a slight lean, so they can show either side depending on the situation. 60 to 69% is a clear lean. 70% and up is a strong, consistent preference.</p>':'')
+    +sec('Each letter, explained',lets.map(x=>{const o=x.l===S[x.i].a?S[x.i].b:S[x.i].a,L2=L[x.l],mk=MGX[MKEY[x.i]];
+      return '<div class="pdl"><b>'+lname(x)+'</b> <span class="note">'+STRW(x.d)+' ('+Math.max(r.pcts[x.i],100-r.pcts[x.i])+'%)'+(x.d<10?' · close call':'')+'</span>'
+      +'<p>'+TH(L2.core)+'</p>'
+      +'<p><b>At work:</b> '+TH(L2.work.join(' '))+'</p>'
+      +'<p><b>How they communicate:</b> '+TH(L2.comm.join(' '))+'</p>'
+      +'<p><b>Under stress:</b> '+TH(L2.stress.join(' '))+'</p>'
+      +'<p><b>What they bring to a team:</b> '+escH(BAL[x.l].charAt(0).toUpperCase()+BAL[x.l].slice(1))+'.</p>'
+      +'<p><b>Manage them:</b> '+escH(MGL[x.l])+'</p>'
+      +(mk&&mk[x.l]?'<p><b>'+mk.t+':</b> '+escH(mk[x.l])+'</p>':'')
+      +'<p><b>Develop them:</b> '+escH(DVL[x.l])+' '+TH(L2.grow.join(' '))+'</p>'
+      +(x.d<10?'<p class="note"><b>Close call:</b> they are nearly even with '+o+' ('+(o===S[x.i].a?S[x.i].an:S[x.i].bn)+'), so expect both sides. This letter could flip on a retake.</p>':'')
+      +(v&&LT(v,x.i)!==x.l&&LEAD[LT(v,x.i)+x.l]?'<p><b>You lean '+LT(v,x.i)+', they lean '+x.l+':</b> '+escH(LEAD[LT(v,x.i)+x.l])+'</p>':'')
+      +'</div>'}).join(''))
     +(r.parts&&r.parts.cw?sec('How they change by setting',li([['At work','cw'],['Personal life','cl'],['Under pressure','cs']].map(([nm,kk])=>{const c=S.map((s2,i)=>r.parts[kk][i]>=50?s2.a:s2.b).join('');return '<b>'+nm+':</b> '+c+(T[c.slice(0,4)]?' · '+escH(T[c.slice(0,4)][0]):'')}))+'<p class="note">Letters that change between settings are the flexible ones. If they flip under pressure, that is the side you will see in crunch weeks.</p>'):'');
   }
+
   if(k==='wg'&&r.wg){
     h=r.wg.map((o,i)=>{const tier=i<2?'Genius':i>3?'Frustration':'Competency',g=WGT[o.k];
       return '<div class="pdl"><b>'+g.n+'</b> · '+tier+' <span class="note">('+o.pct+'%, '+WGX[o.k][0]+')</span><p>'+escH(WGX[o.k][2])+'</p><p><b>For the manager:</b> '+(i<2?'Give them more of this. It energizes them and they will do it well without being asked.':i>3?'Keep this light for them. They can do it, but it wears them out fast. Hand it to someone with this Genius or give them a checklist.':'They can do this well for a while, but it is not where they get energy. Use them here when needed, not all day.')+'</p></div>'}).join('')
