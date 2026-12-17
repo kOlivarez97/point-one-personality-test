@@ -113,6 +113,10 @@ section{padding:30px 0}
 .tcenter{position:sticky;top:10px}.tnode{display:flex;flex-direction:column;gap:4px;align-items:center;text-align:center;border:3px solid #3f6e9a;border-radius:18px;padding:16px 12px;background:var(--card)}.tnode .ccode2{font-size:28px;font-weight:900;color:#e98b0c}.tnode .ghost{margin-top:6px}
 details.tmore>summary{cursor:pointer;font-weight:700;margin:6px 0}
 .mggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-top:12px}.mgcard{background:#f6f7fb;border-radius:12px;padding:12px 14px;border-left:5px solid #6b7fb8}.mgcard h3,.mgcard h4{margin:0 0 4px}.mgcard p{margin:6px 0}.warnline{color:#c62828;font-weight:600}
+.pbars .bar{margin:0 0 10px}.pbars .lab{font-size:13px}.pbars .track{height:8px}.pbars .dot{width:14px;height:14px;margin:-7px 0 0 -7px}.pbars .mini{width:17px;height:17px;margin:-8.5px 0 0 -8.5px;font-size:9.5px}.pbars .note{font-size:12.5px;margin-top:3px}
+.srchwrap{position:relative;display:inline-block;min-width:min(420px,100%);vertical-align:middle}.srchin{width:100%;font:inherit;font-size:15px;padding:8px 12px;border:2px solid #c9d2e3;border-radius:10px;background:#fff}.srchin:focus{outline:none;border-color:#3f6e9a}.srchsug{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:30;background:#fff;border:1px solid #c9d2e3;border-radius:10px;box-shadow:0 8px 24px rgba(20,30,60,.15);max-height:320px;overflow:auto;padding:4px}.srchsug button{display:block;width:100%;text-align:left;font:inherit;font-size:14px;font-weight:400;background:none;border:0;border-radius:8px;padding:7px 10px;cursor:pointer;color:inherit}.srchsug button small{color:#6b7280;margin-left:6px}.srchsug button.on,.srchsug button:hover{background:#eef2fa}.srchsug .none{padding:8px 10px;color:#6b7280}
+.pdk{cursor:pointer;transition:box-shadow .15s,transform .15s}.pdk:hover{box-shadow:0 0 0 2px #3f6e9a;transform:translateY(-1px)}.pdmore{float:right;font-size:13px;font-weight:600;color:#3f6e9a}
+.pdeep h3{margin:16px 0 6px;color:#1b2a55}.pdeep ul{margin:4px 0;padding-left:20px}.pdeep li{margin:4px 0}.pdl{background:#f6f7fb;border-radius:10px;padding:8px 12px;margin:8px 0}.pdl p{margin:4px 0}
 .devnote{margin:10px 0 4px;padding:8px 12px;border-left:4px solid #c96f08;border-radius:6px;background:var(--card);font-size:.85em}
 .sumcards{display:grid;grid-template-columns:repeat(6,1fr);gap:22px;margin:28px 0}.sumcard{grid-column:span 2}.sumcard:nth-last-child(2):nth-child(4),.sumcard:nth-last-child(1):nth-child(5){grid-column:span 3}@media(max-width:760px){.sumcards{grid-template-columns:1fr}.sumcard,.sumcard:nth-last-child(2):nth-child(4),.sumcard:nth-last-child(1):nth-child(5){grid-column:auto}}.sumcard{text-align:left;font:inherit;color:inherit;background:color-mix(in srgb,var(--sc,#6b7fb8) 7%,#fff);border:2px solid transparent;border-radius:16px;padding:16px;cursor:pointer;border-top:6px solid var(--sc,#6b7fb8)}.sumcard:hover,.sumcard:focus-visible{border-color:currentColor}.sumcard h3{margin:0 0 6px}.sumcard .big{font-size:22px;font-weight:700;display:block;margin-bottom:4px}.sumcard .more{display:block;margin-top:8px;font-size:.9em;opacity:.75}
 div.dsec{margin:22px 0;background:color-mix(in srgb,var(--sc,#6b7fb8) 6%,#fff);border-radius:16px;border-top:6px solid var(--sc,#6b7fb8);padding:16px 18px}div.dsec>.sn{display:block;margin:4px 0 10px;opacity:.8}div.dsec>h2{font-size:1.35em;line-height:1.2}
@@ -234,7 +238,7 @@ h1{letter-spacing:-.02em}h2{letter-spacing:-.01em}
 .sun p{color:#dfe4f3}.sun .plan div{background:rgba(255,255,255,.09);color:#fff;box-shadow:none;border-top-color:#f9a72b}.sun .plan b{color:#f9a72b}
 .tabs button[aria-selected=true]{background:#14215a;border-color:#14215a}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-.ppltbl{overflow-x:auto}.ppltbl table{width:100%;border-collapse:collapse;font-size:14px}.ppltbl th,.ppltbl td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}.pplpick{background:none;padding:0;min-height:0;color:var(--accent);text-decoration:underline;font-weight:600;text-align:left}
+.pplover{margin-top:34px;padding-top:18px;border-top:2px solid #e3e7f0}.ppltbl{overflow-x:auto}.ppltbl table{width:100%;border-collapse:collapse;font-size:14px}.ppltbl th,.ppltbl td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}.pplpick{background:none;padding:0;min-height:0;color:var(--accent);text-decoration:underline;font-weight:600;text-align:left}
 
 #gate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:var(--bg,#fff);padding:24px}
 #gate .gbox{max-width:440px;width:100%;text-align:center;border:1px solid rgba(127,127,127,.25);border-radius:16px;padding:36px 28px;background:var(--card,#fff);box-shadow:0 10px 40px rgba(0,0,0,.08)}
@@ -2116,33 +2120,112 @@ function renderMine(rows,pairs){
 
 
 const VNOTE={all:'The whole company: its combined profile, how the team leans, what would balance it, and how to manage the team.',people:'Every employee at a glance, then each person\'s full results, job title and description, and how to manage them.',mine:'Compares your own results with the company and with each person, so the advice fits how you lead.'};
+// Searchable picker: hides a <select> and shows a type-ahead box over it
+function makeSearch(sel,ph){if(!sel||sel.dataset.srch)return;sel.dataset.srch=1;sel.style.display='none';
+  const w=document.createElement('span');w.className='srchwrap';w.innerHTML='<input type="search" class="srchin" autocomplete="off" placeholder="'+ph+'"><div class="srchsug" hidden></div>';sel.after(w);
+  const inp=w.querySelector('input'),sug=w.querySelector('.srchsug');let cur=-1,list=[];
+  const opts=()=>[...sel.options].map(o=>({v:o.value,t:o.textContent,x:(o.dataset.x||'')}));
+  const fill=()=>{const q=inp.value.trim().toLowerCase();list=opts().filter(o=>!q||(o.t+' '+o.x).toLowerCase().includes(q)).slice(0,12);cur=list.length?0:-1;
+    sug.innerHTML=list.length?list.map((o,i)=>'<button type="button" data-v="'+o.v+'" class="'+(i===cur?'on':'')+'">'+escH(o.t)+(o.x?' <small>'+escH(o.x)+'</small>':'')+'</button>').join(''):'<div class="none">No match</div>';sug.hidden=false;
+    sug.querySelectorAll('button').forEach(b=>b.onmousedown=e=>{e.preventDefault();pick(b.dataset.v)})};
+  const pick=v=>{sel.value=v;inp.value=sel.selectedOptions[0]?sel.selectedOptions[0].textContent:'';sug.hidden=true;inp.blur();if(sel.onchange)sel.onchange()};
+  inp.oninput=fill;inp.onfocus=()=>{inp.select();fill()};inp.onblur=()=>setTimeout(()=>{sug.hidden=true;inp.value=sel.selectedOptions[0]?sel.selectedOptions[0].textContent:''},120);
+  inp.onkeydown=e=>{const bs=[...sug.querySelectorAll('button')];if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!bs.length)return;cur=(cur+(e.key==='ArrowDown'?1:-1)+bs.length)%bs.length;bs.forEach((b,i)=>b.classList.toggle('on',i===cur));bs[cur].scrollIntoView({block:'nearest'})}else if(e.key==='Enter'){e.preventDefault();if(list[cur])pick(list[cur].v)}else if(e.key==='Escape'){sug.hidden=true;inp.blur()}};
+  inp.value=sel.selectedOptions[0]?sel.selectedOptions[0].textContent:'';
+  sel.addEventListener('srchsync',()=>{inp.value=sel.selectedOptions[0]?sel.selectedOptions[0].textContent:''})}
 function renderPeople(rows){
   const sorted=rows.slice().sort((a,b)=>a.name.localeCompare(b.name));P1.pplRows=sorted;
   const W=(r,a,b)=>r.wg?r.wg.slice(a,b).map(o=>WGT[o.k].n).join(', '):'—';
-  return `<h2>Employee overview</h2><p class="note">${sorted.length} ${sorted.length===1?'person':'people'} with results. Click a name to see their full results below.</p>
+  return `<h2 id="pplhead">Employee results</h2>
+  <label class="p1lab">Show results for <select id="pplsel">${sorted.map((r,i)=>`<option value="${i}" data-x="${escH([r.type,r.title,teamOf(r)].filter(Boolean).join(' · '))}">${escH(r.name)}</option>`).join('')}</select></label>
+  <div id="pplbody"></div>
+  <div class="pplover"><h2>Employee overview</h2><p class="note">${sorted.length} ${sorted.length===1?'person':'people'} with results. Click a name to open their full results above.</p>
   <div class="ppltbl"><table><thead><tr><th>Name</th><th>Position</th><th>Team</th><th>Type</th><th>Geniuses</th><th>Frustrations</th><th>Taken</th></tr></thead><tbody>
   ${sorted.map((r,i)=>`<tr><td><button class="pplpick" data-i="${i}">${escH(r.name)}</button></td><td>${escH(r.title||'Not listed')}</td><td>${escH(teamOf(r))}</td><td><b>${escH(r.type)}</b> <span class="note">${escH(T[r.type.slice(0,4)]?T[r.type.slice(0,4)][0]:'')}</span></td><td>${W(r,0,2)}</td><td>${W(r,4,6)}</td><td>${new Date(r.date).toLocaleDateString()}</td></tr>`).join('')}
   </tbody></table></div>
-  <h2 id="pplhead">Employee results</h2>
-  <label class="p1lab">Show results for <select id="pplsel">${sorted.map((r,i)=>`<option value="${i}">${escH(r.name)}</option>`).join('')}</select></label>
-  <div id="pplbody"></div>`;
+</div>`;
 }
+// ===== Profile deep dives for managers =====
+const STRW=d=>d>=20?'strongly':d>=10?'clearly':'slightly';
+const PDK={overview:'Full profile',strengths:'Strengths',watch:'Watch for',scores:'Scores',settings:'Type in each setting',wg:'Working Genius',work:'How to work with them',pressure:'Under pressure'};
+function openPDeep(r,k){
+  const t4=r.type.slice(0,4),fifth=r.type.slice(-1),t=T[t4],p=PB[t4],n=escH(r.name),TH=x=>escH(THEY(x));
+  const li=a=>'<ul>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+  const lets=[0,1,2,3,4].map(i=>({i,l:LT(r,i),d:LSTR(r,i)})),strong=lets.filter(x=>x.d>=10).sort((a,b)=>b.d-a.d),close=lets.filter(x=>x.d<10);
+  const gen2=r.wg?r.wg.slice(0,2):[],fru2=r.wg?r.wg.slice(4):[],comp=r.wg?r.wg.slice(2,4):[];
+  const sec=(h,b)=>b?'<h3>'+h+'</h3>'+b:'';
+  const lname=x=>x.l+' ('+(x.l===S[x.i].a?S[x.i].an:S[x.i].bn)+')';
+  let h='';
+  if(k==='strengths'){
+    h=sec('What they bring',(t?'<p>'+TH(t[2])+'</p>':'')+(p?'<p>'+TH(p.best)+'</p>':''))
+    +sec('Where they do their best work',p?'<p>'+TH(p.work)+'</p>'+li(p.thrive.map(escH)):'')
+    +sec('Strengths from each letter',li(strong.map(x=>'<b>'+lname(x)+'</b>, '+STRW(x.d)+': '+TH(L[x.l].core)+' '+TH(L[x.l].work[0]))))
+    +(gen2.length?sec('Work that gives them energy',li(gen2.map(o=>'<b>'+WGT[o.k].n+'</b> ('+o.pct+'%): '+escH(WGX[o.k][2])+' <i>'+escH(WGT[o.k].str)+'.</i>'))+'<p class="note">Give them this kind of work on purpose: it is where they will do more and tire less.</p>'):'')
+    +sec('How to use these strengths',li([...(p?p.thrive.slice(0,2).map(x=>'Put them on: '+escH(x.toLowerCase())):[]),...gen2.map(o=>'Make them the go-to for '+WGT[o.k].n+' work on a job.'),'Tell them which of these strengths you value; people repeat what gets noticed.']));
+  }
+  if(k==='watch'){
+    h=sec('Common blind spots',(t?'<p>'+TH(t[3])+'</p>':'')+(p?li(p.blind.map(TH)):''))
+    +sec('What drains them',p?li(p.drain.map(escH)):'')
+    +(fru2.length?sec('Work that drains them',li(fru2.map(o=>'<b>'+WGT[o.k].n+'</b> ('+o.pct+'%): '+escH(WGT[o.k].sum)+' Pair them with someone who enjoys it, or give them a checklist and a deadline.'))):'')
+    +sec('Growth areas to coach',li([...(p?p.grow.map(TH):[]),...strong.slice(0,3).map(x=>escH(DVL[x.l]))]))
+    +(close.length?sec('Close calls',li(close.map(x=>'<b>'+S[x.i].a+'/'+S[x.i].b+'</b> is nearly even, so they can show either side depending on the situation. Do not box them in on this one.'))):'');
+  }
+  if(k==='scores'||k==='settings'){
+    h=sec('Each letter, explained',lets.map(x=>'<div class="pdl"><b>'+lname(x)+'</b> <span class="note">'+STRW(x.d)+' ('+Math.max(r.pcts[x.i],100-r.pcts[x.i])+'%)</span><p>'+TH(L[x.l].core)+'</p><p><b>Manage them:</b> '+escH(MGL[x.l])+'</p><p><b>Develop them:</b> '+escH(DVL[x.l])+'</p></div>').join(''))
+    +(r.parts&&r.parts.cw?sec('How they change by setting',li([['At work','cw'],['Personal life','cl'],['Under pressure','cs']].map(([nm,kk])=>{const c=S.map((s2,i)=>r.parts[kk][i]>=50?s2.a:s2.b).join('');return '<b>'+nm+':</b> '+c+(T[c.slice(0,4)]?' · '+escH(T[c.slice(0,4)][0]):'')}))+'<p class="note">Letters that change between settings are the flexible ones. If they flip under pressure, that is the side you will see in crunch weeks.</p>'):'');
+  }
+  if(k==='wg'&&r.wg){
+    h=r.wg.map((o,i)=>{const tier=i<2?'Genius':i>3?'Frustration':'Competency',g=WGT[o.k];
+      return '<div class="pdl"><b>'+g.n+'</b> · '+tier+' <span class="note">('+o.pct+'%, '+WGX[o.k][0]+')</span><p>'+escH(WGX[o.k][2])+'</p><p><b>For the manager:</b> '+(i<2?'Give them more of this. It energizes them and they will do it well without being asked.':i>3?'Keep this light for them. They can do it, but it wears them out fast. Hand it to someone with this Genius or give them a checklist.':'They can do this well for a while, but it is not where they get energy. Use them here when needed, not all day.')+'</p></div>'}).join('')
+    +'<p class="note">'+WGSTAGE.Ideation+' '+WGSTAGE.Activation+' '+WGSTAGE.Implementation+'</p>';
+  }
+  if(k==='work'){
+    h=sec('Communicating with them',p?'<p>'+escH(p.talk)+'</p>':'')
+    +sec('Giving them feedback',p?'<p>'+TH(p.feedback)+'</p>':'')
+    +sec('Day to day, by letter',li(lets.map(x=>'<b>'+lname(x)+':</b> '+escH(MGL[x.l]))))
+    +sec('Meetings, decisions and change',li(['meet','comm','decide','plan','change','recog'].map(kk=>{const m=MGX[kk],l=LT(r,MGKEY[kk]);return '<b>'+m.t+':</b> '+escH(m[l])})))
+    +sec('In their own words',p&&p.manual?li(p.manual.map(x=>'“'+escH(x)+'”')):'')
+    +sec('Who they work well with',p&&p.pairs?'<p>'+TH(p.pairs)+'</p><p class="note">See <b>Who works well together</b> in the Company profile for matches with real people.</p>':'');
+  }
+  if(k==='pressure'){
+    h=sec('Signs they are under pressure',p?'<p>'+TH(p.stress.looks)+'</p>':'')
+    +sec('What helps them reset',p?li(p.stress.reset.map(TH)):'')
+    +sec('Stress by letter',li(lets.map(x=>'<b>'+lname(x)+':</b> '+TH(L[x.l].stress.join(' ')))))
+    +sec('What the manager can do',li([escH(MGL[fifth]),escH(MGX.stress[fifth]),...(p?p.drain.slice(0,2).map(x=>'Cut or share this in busy weeks: '+escH(x.toLowerCase())):[]),...fru2.map(o=>'Take '+WGT[o.k].n+' work off their plate when things get tight.')]))
+    +(r.parts&&r.parts.cs?sec('Their type under pressure','<p><b>'+S.map((s2,i)=>r.parts.cs[i]>=50?s2.a:s2.b).join('')+'</b> under pressure vs <b>'+t4+'</b> overall. Letters that change show how they act differently when stressed.</p>'):'');
+  }
+  if(k==='overview'){
+    h=sec('Their type in short',t?'<p><b>'+escH(t[0])+'.</b> '+TH(t[1])+'</p><p>'+TH(L[fifth].core)+'</p>':'')
+    +sec('What each letter says about them',li(lets.map(x=>'<b>'+lname(x)+'</b>, '+STRW(x.d)+': '+TH(L[x.l].core))))
+    +sec('How they communicate',li(strong.slice(0,4).map(x=>TH(L[x.l].comm.join(' ')))))
+    +sec('At their best',p?'<p>'+TH(p.best)+'</p>'+li(p.thrive.map(escH)):'')
+    +(gen2.length?sec('Working Genius at a glance','<p><b>Energized by:</b> '+gen2.map(o=>WGT[o.k].n).join(', ')+' · <b>Fine at:</b> '+comp.map(o=>WGT[o.k].n).join(', ')+' · <b>Drained by:</b> '+fru2.map(o=>WGT[o.k].n).join(', ')+'</p>'):'')
+    +sec('Where they can grow',li(strong.slice(0,3).map(x=>TH(L[x.l].grow.join(' ')))))
+    +sec('Quick tips for their manager',li(lets.slice(0,5).map(x=>escH(MGL[x.l]))))
+    +'<p class="note">Click any card on their profile for a deeper guide on that topic.</p>';
+  }
+  const dl=$('dimdlg');dl.style.setProperty('--c','#3f6e9a');
+  $('dimbody').innerHTML='<p class="note" style="margin:0">'+n+' · '+escH(r.type)+(t?' · '+escH(t[0]):'')+'</p><h2>'+PDK[k]+'</h2><div class="pdeep">'+h+'</div><p class="note">For team development only. Self-reported preferences, not a judgment of ability.</p>';
+  try{dl.showModal()}catch(e){dl.setAttribute('open','')}dl.scrollTop=0}
+
 function personResults(r,pairs){
   const t4=r.type.slice(0,4),fifth=r.type.slice(-1),t=T[t4],p=PB[t4],sc=fromPcts(r.pcts),li=a=>'<ul>'+a.map(x=>'<li>'+escH(x)+'</li>').join('')+'</ul>';
   const close=sc.filter(x=>Math.abs(x.pct-50)<10).map(x=>x.s.a+'/'+x.s.b);
   const bars=sc.map(x=>`<div class="bar"><div class="lab"><span><b>${x.s.a}</b> ${x.s.an}</span><span>${x.s.bn} <b>${x.s.b}</b></span></div><div class="track"><div class="mid"></div><div class="dot" style="left:${100-x.pct}%;background:${x.s.c}"></div></div><div class="note">${fmt(x.s,x.pct)} · ${x.str} preference${x.flip?' · close call':''}</div></div>`).join('');
   const code=a=>S.map((s2,i)=>a[i]>=50?s2.a:s2.b).join('');
-  const sets=r.parts&&r.parts.cw?`<div class="card"><h3>Type in each setting</h3><div class="codes">${[['At work','cw'],['Personal life','cl'],['Under pressure','cs']].map(([n,k])=>`<div><span class="note">${n}</span><b>${code(r.parts[k])}</b></div>`).join('')}</div></div>`:'';
-  const wg=r.wg?`<div class="card"><h3>Working Genius</h3>${r.wg.map((o,i)=>{const c=i<2?'g':i>3?'f':'c',lab=i<2?'Genius':i>3?'Frustration':'Competency';return `<div class="wgrow ${c}"><span class="n">${i+1}</span><span class="nm">${WGT[o.k].n}<small>${lab}</small></span><span class="wgb"><i style="width:${Math.max(o.pct,2)}%"></i></span><span class="pct">${o.pct}%</span></div>`}).join('')}</div>`:'<div class="card"><p class="note">No Working Genius results yet.</p></div>';
-  return `<div class="card mine"><h2 style="margin-top:0">${escH(r.name)} · ${escH(r.type)}</h2>
+  const sets=r.parts&&r.parts.cw?`<div class="card pdk" data-k="settings" tabindex="0" title="Click for the full guide"><h3>Type in each setting <span class="pdmore">More ›</span></h3><div class="codes">${[['At work','cw'],['Personal life','cl'],['Under pressure','cs']].map(([n,k])=>`<div><span class="note">${n}</span><b>${code(r.parts[k])}</b></div>`).join('')}</div></div>`:'';
+  const wg=r.wg?`<div class="card pdk" data-k="wg" tabindex="0" title="Click for the full guide"><h3>Working Genius <span class="pdmore">More ›</span></h3>${r.wg.map((o,i)=>{const c=i<2?'g':i>3?'f':'c',lab=i<2?'Genius':i>3?'Frustration':'Competency';return `<div class="wgrow ${c}"><span class="n">${i+1}</span><span class="nm">${WGT[o.k].n}<small>${lab}</small></span><span class="wgb"><i style="width:${Math.max(o.pct,2)}%"></i></span><span class="pct">${o.pct}%</span></div>`}).join('')}</div>`:'<div class="card"><p class="note">No Working Genius results yet.</p></div>';
+  return `<div class="card mine pdk" data-k="overview" tabindex="0" title="Click for the full guide"><h2 style="margin-top:0">${escH(r.name)} · ${escH(r.type)} <span class="pdmore">More ›</span></h2>
   ${r.title?`<p><b>Position:</b> ${escH(r.title)} · <b>Team:</b> ${escH(teamOf(r))}</p>`:''}${r.desc?`<p class="note"><b>Job description:</b> ${escH(r.desc)}</p>`:''}
   ${t?`<h3>${escH(t[0])}${fifth==='C'?', calm under pressure':', stress-aware'}</h3><p>${escH(THEY(t[1]+' '+(L[fifth]?L[fifth].core:'')))}</p>`:''}</div>
-  <div class="grid2">${t?`<div class="card"><h3>Strengths</h3><p>${escH(THEY(t[2]))}</p>${p?`<p>${escH(THEY(p.best))}</p>`:''}</div><div class="card"><h3>Watch for</h3><p>${escH(THEY(t[3]))}</p>${p?li(p.blind.map(THEY)):''}</div>`:''}</div>
-  <div class="card"><h3>Scores</h3><div class="bars">${bars}</div>${close.length?`<p class="note">Close calls: ${close.join(', ')}. These letters could flip on a retake.</p>`:''}</div>
+  <p class="note pdhint">Click any card below for a full guide on that topic.</p>
+  <div class="grid2">${t?`<div class="card pdk" data-k="strengths" tabindex="0" title="Click for the full guide"><h3>Strengths <span class="pdmore">More ›</span></h3><p>${escH(THEY(t[2]))}</p>${p?`<p>${escH(THEY(p.best))}</p>`:''}</div><div class="card pdk" data-k="watch" tabindex="0" title="Click for the full guide"><h3>Watch for <span class="pdmore">More ›</span></h3><p>${escH(THEY(t[3]))}</p>${p?li(p.blind.map(THEY)):''}</div>`:''}</div>
+  <div class="card pdk" data-k="scores" tabindex="0" title="Click for the full guide"><h3>Scores <span class="pdmore">More ›</span></h3><div class="bars pbars">${bars}</div>${close.length?`<p class="note">Close calls: ${close.join(', ')}. These letters could flip on a retake.</p>`:''}</div>
+  ${r.parts&&r.parts.cw?`<div class="card pdk" data-k="settings" tabindex="0" title="Click for the full guide"><h3>Where each setting falls <span class="pdmore">More ›</span></h3><div class="bars pbars">${S.map((s2,i)=>{const v=[r.parts.cw,r.parts.cl,r.parts.cs],agree=v.filter(z=>(z[i]>=50)===(r.pcts[i]>=50)).length;return `<div class="bar"><div class="lab"><span><b>${s2.a}</b> ${s2.an}</span><span>${s2.bn} <b>${s2.b}</b></span></div><div class="track"><div class="mid"></div>${v.map((z,j)=>`<div class="mini" style="left:${100-z[i]}%">${'WLP'[j]}</div>`).join('')}<div class="dot" style="left:${100-r.pcts[i]}%;background:${s2.c};opacity:.85"></div></div><div class="note">${['At work','Personal life','Under pressure'].map((nm,j)=>nm+': '+fmt(s2,v[j][i])).join(' · ')} · ${agree} of 3 agree</div></div>`}).join('')}</div><p class="note">W = at work, L = personal life, P = under pressure. The big dot is the overall score.</p></div>`:''}
   ${sets}${wg}
-  ${p?`<div class="grid2"><div class="card"><h3>How to work with them</h3><p>${escH(p.talk)}</p><p><b>Feedback:</b> ${escH(THEY(p.feedback))}</p></div><div class="card"><h3>Under pressure</h3><p><b>Signs:</b> ${escH(THEY(p.stress.looks))}</p><p><b>What helps them reset:</b> ${escH(p.stress.reset.join('; ').toLowerCase())}.</p></div></div>`:''}
-  ${histCard(r)}
+  ${p?`<div class="grid2"><div class="card pdk" data-k="work" tabindex="0" title="Click for the full guide"><h3>How to work with them <span class="pdmore">More ›</span></h3><p>${escH(p.talk)}</p><p><b>Feedback:</b> ${escH(THEY(p.feedback))}</p></div><div class="card pdk" data-k="pressure" tabindex="0" title="Click for the full guide"><h3>Under pressure <span class="pdmore">More ›</span></h3><p><b>Signs:</b> ${escH(THEY(p.stress.looks))}</p><p><b>What helps them reset:</b> ${escH(p.stress.reset.join('; ').toLowerCase())}.</p></div></div>`:''}
   <h3>Manager notes</h3>${mgrCard(r,null,pairs,0)}
+  ${histCard(r)}
   <p class="note">Taken ${new Date(r.date).toLocaleDateString()} · ${r.tb?'test + tie-breaker':r.mode==='ctx3'?'test':'basic test'}. For team development only.</p>`;
 }
 function histCard(r){
@@ -2157,8 +2240,8 @@ function histCard(r){
   <table><thead><tr><th>Taken</th><th>Tag</th><th>Type</th><th></th></tr></thead><tbody>${all.slice().reverse().map(x=>{const j=(P1.pplRows||[]).indexOf(x);return `<tr class="${x===r?'cur':''}"><td>${new Date(x.date).toLocaleString([],{dateStyle:'medium',timeStyle:'short'})}</td><td>${escH(tagOf(x)||'—')}</td><td>${escH(x.type)} <span class="note">${escH(T[x.type.slice(0,4)]?T[x.type.slice(0,4)][0]:'')}</span></td><td>${x===r?'<span class="note">showing</span>':j>=0?'<button class="ghost histopen" data-i="'+j+'">Open</button>':''}</td></tr>`}).join('')}</tbody></table></div>`;
 }
 function wirePeople(rows,pairs){
-  const show=i=>{const r=P1.pplRows[i];if(!r)return;$('pplsel').value=i;$('pplbody').innerHTML=personResults(r,pairs);$('pplbody').querySelectorAll('.histopen').forEach(b=>b.onclick=()=>{show(+b.dataset.i);$('pplhead').scrollIntoView({behavior:'smooth'})})};
-  $('pplsel').onchange=()=>show(+$('pplsel').value);
+  const show=i=>{const r=P1.pplRows[i];if(!r)return;$('pplsel').value=i;$('pplsel').dispatchEvent(new Event('srchsync'));$('pplbody').innerHTML=personResults(r,pairs);$('pplbody').querySelectorAll('.pdk').forEach(c=>{c.onclick=e=>{if(e.target.closest('button,a,summary,select'))return;openPDeep(r,c.dataset.k)};c.onkeydown=e=>{if(e.key==='Enter')openPDeep(r,c.dataset.k)}});$('pplbody').querySelectorAll('.histopen').forEach(b=>b.onclick=()=>{show(+b.dataset.i);$('pplhead').scrollIntoView({behavior:'smooth'})})};
+  $('pplsel').onchange=()=>show(+$('pplsel').value);makeSearch($('pplsel'),'Type a name, type or position');
   document.querySelectorAll('.pplpick').forEach(b=>b.onclick=()=>{show(+b.dataset.i);$('pplhead').scrollIntoView({behavior:'smooth'})});
   show(0);
 }
@@ -2225,7 +2308,7 @@ function relWhy(r,o){const good=[],bad=[],R=nmF(r),O=nmF(o);
   return {good,bad,gs:good.reduce((a,x)=>a+x[0],0),bs:bad.reduce((a,x)=>a+x[0],0)}}
 function relMapHTML(rows){if(rows.length<2)return '<p>Not enough results yet.</p>';
   const list=rows.map((r,i)=>({r,i})).sort((a,b)=>a.r.name.localeCompare(b.r.name));
-  return '<div class="relmap"><p class="note">Pick a person to see who they work well with and on what, and who they may clash with and why. Click any name to move them to the middle.</p><label class="p1lab">Pick a person <select id="relsel">'+list.map(x=>'<option value="'+x.i+'">'+escH(x.r.name)+'</option>').join('')+'</select></label><div id="relbody"></div></div>'}
+  return '<div class="relmap"><p class="note">Pick a person to see who they work well with and on what, and who they may clash with and why. Click any name to move them to the middle.</p><label class="p1lab">Pick a person <select id="relsel">'+list.map(x=>'<option value="'+x.i+'" data-x="'+escH([x.r.type,x.r.title].filter(Boolean).join(' · '))+'">'+escH(x.r.name)+'</option>').join('')+'</select></label><div id="relbody"></div></div>'}
 function relRender(rows,i){const r=rows[i],B=$('relbody');if(!r||!B)return;$('relsel').value=i;
   const others=rows.map((o,j)=>({o,j,w:relWhy(r,o)})).filter(x=>x.o!==r);
   const good=others.filter(x=>x.w.gs>0).sort((a,b)=>b.w.gs-a.w.gs||a.w.bs-b.w.bs);
@@ -2233,10 +2316,10 @@ function relRender(rows,i){const r=rows[i],B=$('relbody');if(!r||!B)return;$('re
   const item=(x,side)=>'<div class="titem '+side+'"><div><button class="linkbtn relgo" data-i="'+x.j+'">'+escH(x.o.name)+'</button> <span class="note">'+escH(x.o.type)+(x.o.title?' · '+escH(x.o.title):'')+'</span></div><ul>'+(side==='good'?x.w.good:x.w.bad).map(y=>'<li>'+y[1]+'</li>').join('')+'</ul></div>';
   const col=(arr,side)=>{const top=arr.slice(0,8),rest=arr.slice(8);return top.map(x=>item(x,side)).join('')+(rest.length?'<details class="tmore"><summary>'+rest.length+' more</summary>'+rest.map(x=>item(x,side)).join('')+'</details>':'')+(arr.length?'':'<p class="note">'+(side==='good'?'No clear matches yet. More results will fill this in.':'No likely clashes with anyone so far.')+'</p>')};
   const t4=r.type.slice(0,4);
-  B.innerHTML='<div class="tmap"><div class="tcol good"><h3>Works well with <span class="note">('+good.length+')</span></h3>'+col(good,'good')+'</div><div class="tcenter"><div class="tnode"><b>'+escH(r.name)+'</b><span class="ccode2">'+escH(r.type)+'</span><span class="note">'+escH(T[t4]?T[t4][0]:'')+'</span>'+(r.title?'<span class="note">'+escH(r.title)+'</span>':'')+(gen(r).length?'<span class="note">Genius: '+gen(r).map(k=>WGT[k].n).join(', ')+'</span><span class="note">Drained by: '+fru(r).map(k=>WGT[k].n).join(', ')+'</span>':'')+'<button class="ghost goperson" data-name="'+escH(r.name)+'">Full profile</button></div></div><div class="tcol bad"><h3>May not mesh <span class="note">('+bad.length+')</span></h3>'+col(bad,'bad')+'</div></div>';
+  $('relsel').dispatchEvent(new Event('srchsync'));B.innerHTML='<div class="tmap"><div class="tcol good"><h3>Works well with <span class="note">('+good.length+')</span></h3>'+col(good,'good')+'</div><div class="tcenter"><div class="tnode"><b>'+escH(r.name)+'</b><span class="ccode2">'+escH(r.type)+'</span><span class="note">'+escH(T[t4]?T[t4][0]:'')+'</span>'+(r.title?'<span class="note">'+escH(r.title)+'</span>':'')+(gen(r).length?'<span class="note">Genius: '+gen(r).map(k=>WGT[k].n).join(', ')+'</span><span class="note">Drained by: '+fru(r).map(k=>WGT[k].n).join(', ')+'</span>':'')+'<button class="ghost goperson" data-name="'+escH(r.name)+'">Full profile</button></div></div><div class="tcol bad"><h3>May not mesh <span class="note">('+bad.length+')</span></h3>'+col(bad,'bad')+'</div></div>';
   B.querySelectorAll('.relgo').forEach(b=>b.onclick=()=>relRender(rows,+b.dataset.i));
   B.querySelectorAll('.goperson').forEach(b=>b.onclick=()=>{const nm=b.dataset.name;document.querySelector('#dashview button[data-v="people"]').click();setTimeout(()=>{const p=[...document.querySelectorAll('.pplpick')].find(x=>x.textContent===nm);if(p)p.click()},60)})}
-function wireRel(rows){const s=$('relsel');if(!s)return;s.onchange=()=>relRender(rows,+s.value);relRender(rows,+s.value)}
+function wireRel(rows){const s=$('relsel');if(!s)return;s.onchange=()=>relRender(rows,+s.value);makeSearch(s,'Type a name');relRender(rows,+s.value)}
 function mgrFullHTML(rows){const n=rows.length;if(!n)return '';
   const names=a=>a.length?a.map(r=>escH(r.name)).join(', '):'no one yet';
   const sideOf=(i,a)=>rows.filter(r=>(r.pcts[i]>=50)===a);
