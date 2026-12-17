@@ -1905,7 +1905,7 @@ async function openDash(){
   try{const s=await P1.db.collection('results').get();rows=s.docs.map(d=>({id:d.id,...d.data()})).filter(r=>r.consent&&r.pcts)}
   catch(e){$('dashbody').innerHTML='<p>Could not load results. Only you and the managers you add as editors can see them.</p>';return}
   let names={};try{names=await P1.user.profiles(rows.filter(r=>r.source!=='form').map(r=>r.id))}catch(e){}
-  rows.forEach(r=>r.name=(names[r.id]&&names[r.id].name)||r.name||'Someone');
+  rows.forEach(r=>r.name=(names[r.id]&&names[r.id].name)||r.name||(r.email?r.email.split('@')[0].replace(/[._]/g,' ').replace(/\b\w/g,c=>c.toUpperCase()):'Someone'));
   {const by={},keep=[];rows.forEach(r=>{if(!r.ek||r.tag){keep.push(r);return}if(!by[r.ek]||by[r.ek].date<r.date)by[r.ek]=r});rows=keep.concat(Object.values(by))}
   $('formcount').textContent=rows.filter(r=>r.source==='form').length+' from the form';
   let staff=[];try{const s=await P1.db.doc('roster/all').get();if(s.exists)staff=s.data().rows||[]}catch(e){}
