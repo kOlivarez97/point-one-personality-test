@@ -105,8 +105,17 @@ section{padding:30px 0}
 .p1check{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-size:15px}
 .p1check input{width:20px;height:20px;margin-top:3px;flex:none}
 .testphase{background:#fdecec;border:2px solid #c62828;border-left:10px solid #c62828;color:#8b1a1a;border-radius:14px;padding:12px 18px;margin:14px 0}.testphase h3{color:#c62828;margin:0 0 4px}.testphase p{margin:0;color:#8b1a1a}
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.tmap{display:grid;grid-template-columns:1fr minmax(200px,240px) 1fr;gap:0 28px;align-items:start;margin-top:12px}@media(max-width:860px){.tmap{grid-template-columns:1fr}.tcenter{order:-1}}
+.tcol h3{margin:0 0 8px}.tcol.good h3{color:#1a7f76}.tcol.bad h3{color:#c62828}
+.titem{position:relative;background:#f6f7fb;border-radius:12px;padding:8px 12px;margin:0 0 8px}.titem ul{margin:4px 0 0;padding-left:18px;font-size:.92em}.titem.good{border-left:5px solid #1aa39a}.titem.bad{border-right:5px solid #c62828}
+@media(min-width:861px){.titem.good::after{content:"";position:absolute;right:-28px;top:18px;width:28px;border-top:2px solid #1aa39a}.titem.bad::before{content:"";position:absolute;left:-28px;top:18px;width:28px;border-top:2px solid #c62828}}
+.tcenter{position:sticky;top:10px}.tnode{display:flex;flex-direction:column;gap:4px;align-items:center;text-align:center;border:3px solid #3f6e9a;border-radius:18px;padding:16px 12px;background:var(--card)}.tnode .ccode2{font-size:28px;font-weight:900;color:#e98b0c}.tnode .ghost{margin-top:6px}
+details.tmore>summary{cursor:pointer;font-weight:700;margin:6px 0}
+.mggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-top:12px}.mgcard{background:#f6f7fb;border-radius:12px;padding:12px 14px;border-left:5px solid #6b7fb8}.mgcard h3,.mgcard h4{margin:0 0 4px}.mgcard p{margin:6px 0}.warnline{color:#c62828;font-weight:600}
 .devnote{margin:10px 0 4px;padding:8px 12px;border-left:4px solid #c96f08;border-radius:6px;background:var(--card);font-size:.85em}
-.sumcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:16px 0}.sumcard{text-align:left;font:inherit;color:inherit;background:var(--card);border:2px solid transparent;border-radius:16px;padding:16px;cursor:pointer;border-top:6px solid var(--sc,#6b7fb8)}.sumcard:hover,.sumcard:focus-visible{border-color:currentColor}.sumcard h3{margin:0 0 6px}.sumcard .big{font-size:22px;font-weight:700;display:block;margin-bottom:4px}.sumcard .more{display:block;margin-top:8px;font-size:.9em;opacity:.75}
+.sumcards{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:16px 0}.sumcard{grid-column:span 2}.sumcard:nth-last-child(2):nth-child(4),.sumcard:nth-last-child(1):nth-child(5){grid-column:span 3}@media(max-width:760px){.sumcards{grid-template-columns:1fr}.sumcard,.sumcard:nth-last-child(2):nth-child(4),.sumcard:nth-last-child(1):nth-child(5){grid-column:auto}}.sumcard{text-align:left;font:inherit;color:inherit;background:var(--card);border:2px solid transparent;border-radius:16px;padding:16px;cursor:pointer;border-top:6px solid var(--sc,#6b7fb8)}.sumcard:hover,.sumcard:focus-visible{border-color:currentColor}.sumcard h3{margin:0 0 6px}.sumcard .big{font-size:22px;font-weight:700;display:block;margin-bottom:4px}.sumcard .more{display:block;margin-top:8px;font-size:.9em;opacity:.75}
+div.dsec{margin:14px 0;background:var(--card);border-radius:16px;border-top:6px solid var(--sc,#6b7fb8);padding:16px 18px}div.dsec>.sn{display:block;margin:4px 0 10px;opacity:.8}div.dsec>h2{font-size:1.35em;line-height:1.2}
 details.dsec{margin:14px 0;background:var(--card);border-radius:16px;border-top:6px solid var(--sc,#6b7fb8);padding:0 18px}details.dsec>summary{cursor:pointer;list-style:none;padding:16px 40px 16px 0;position:relative}details.dsec>summary::-webkit-details-marker{display:none}details.dsec>summary h2{margin:0;font-size:1.35em;line-height:1.2}details.dsec>summary .sn{display:block;margin-top:4px;opacity:.8}details.dsec>summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:1.6em;font-weight:700;line-height:1}details.dsec[open]>summary::after{content:"\2212"}details.dsec[open]{padding-bottom:16px}details.dsec:hover{box-shadow:0 0 0 2px currentColor inset}details.dsec[open]:hover{box-shadow:none}
 #sec-person{--sc:#3f6e9a}#sec-lean{--sc:#6b7fb8}#sec-wg{--sc:#e98b0c}#sec-bal{--sc:#c96f08}#sec-pairs{--sc:#e98b0c}#sec-watch{--sc:#c08a2e}#sec-team{--sc:#3f6e9a}#sec-mgr{--sc:#c08a2e}#sec-people{--sc:#6b7fb8}#sec-taken{--sc:#7a7f8c}
 .histtbl table{width:100%;border-collapse:collapse}.histtbl td,.histtbl th{padding:6px 8px;text-align:left;border-bottom:1px solid rgba(127,127,127,.2)}.histtbl tr.cur td{font-weight:700}
@@ -122,11 +131,14 @@ details.staffbox{padding:7px 14px;margin:6px 0;border-radius:10px}details.staffb
 .drop.over{border-color:#f28c00;background:#fff6e8}
 .drop input{display:none}
 .viewas{margin:6px 0 14px}.viewas select{font:inherit;padding:6px 10px;border-radius:10px;border:1px solid #c9cfe3;margin-left:6px}
-.coper{border-top:8px solid var(--accent,#e98b0c)}
-.coper .ccode{font-size:40px;font-weight:900;letter-spacing:1px;margin:2px 0}
-.coper .cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:12px}
-.coper .cgrid>div{background:#f6f7fb;border-radius:14px;padding:12px 14px}
-.coper .cgrid h4{margin:0 0 6px}
+.coper2 .cohead{display:grid;grid-template-columns:minmax(260px,1fr) minmax(300px,1.25fr);gap:28px;align-items:start;margin:6px 0 14px}@media(max-width:760px){.coper2 .cohead{grid-template-columns:1fr;gap:12px}}
+.coper2 .ccode{font-size:46px;font-weight:900;letter-spacing:1px;line-height:1.05;color:#e98b0c;margin:2px 0}
+.coper2 .bars .bar{margin:0 0 6px}
+.cowg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px;padding:10px 12px;background:#f6f7fb;border-radius:12px}.cowg span{border-radius:999px;padding:3px 12px;font-weight:600;font-size:.92em}.cowg .gc{background:#e3f4ea;color:#2f6b45}.cowg .fc{background:#fbe7e4;color:#9c3b2e}
+.coper2 .cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.coper2 .cgrid>div{background:#f6f7fb;border-radius:12px;padding:10px 14px;border-left:5px solid var(--tc,#6b7fb8)}
+.coper2 .cgrid>div:nth-child(8n+1){--tc:#1aa39a}.coper2 .cgrid>div:nth-child(8n+2){--tc:#e98b0c}.coper2 .cgrid>div:nth-child(8n+3){--tc:#c62828}.coper2 .cgrid>div:nth-child(8n+4){--tc:#c96f08}.coper2 .cgrid>div:nth-child(8n+5){--tc:#6b7fb8}.coper2 .cgrid>div:nth-child(8n+6){--tc:#c08a2e}.coper2 .cgrid>div:nth-child(8n+7){--tc:#3f6e9a}.coper2 .cgrid>div:nth-child(8n+8){--tc:#1aa39a}
+.coper2 .cgrid h4{margin:0 0 4px}.coper2 .cgrid p,.coper2 .cgrid ul{margin:4px 0;font-size:.95em}.coper2 .cgrid ul{padding-left:18px}
 #stafftext{width:100%;min-height:160px;font:14px/1.5 ui-monospace,monospace;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink)}
 #dash .card{margin:10px 0}
 .card{background:var(--card);border-radius:16px;padding:18px}
@@ -1784,14 +1796,14 @@ function companyPerson(rows,letters){
   const close=S.map((s,i)=>c.split[i]?s.a+'/'+s.b:'').filter(Boolean);
   const bars=S.map((s,i)=>`<div class="bar"><div class="lab"><span><b>${s.a}</b> ${s.an}</span><span>${s.bn} <b>${s.b}</b></span></div><div class="track"><div class="mid"></div><div class="dot" style="left:${100-c.avg[i]}%;background:${s.c}"></div></div><div class="note">Point One: ${fmt(s,c.avg[i])}${c.split[i]?' · split, the company could go either way':''}</div></div>`).join('');
   const g=c.wg?c.wg.slice(0,2):[],f=c.wg?c.wg.slice(4):[];
-  return `<h2>Point One as a person</h2>
-  <p class="note">If the whole company were one person: everyone's scores averaged into one result (${c.n} people${c.wn&&c.wn<c.n?', '+c.wn+' with Working Genius':''}). It shows the company's overall personality, not any one person.</p>
-  <div class="card coper">
-  <p class="note">Point One's combined type</p><div class="ccode">${escH(c.type)}</div>
-  ${t?`<h3>${escH(t[0])}${c.fifth==='C'?', calm under pressure':', stress-aware'}</h3><p>${WE(t[1])}</p>`:''}
-  ${close.length?`<p class="note"><b>Close calls:</b> ${close.join(', ')}. The company is split here, so both sides show up depending on who is in the room.</p>`:''}
-  <div class="bars">${bars}</div>
-  ${g.length?`<p><b>Company Geniuses:</b> ${g.map(o=>WGT[o.k].n+' ('+o.pct+'%)').join(', ')} · <b>Company Frustrations:</b> ${f.map(o=>WGT[o.k].n+' ('+o.pct+'%)').join(', ')}</p>`:''}
+  return `<div class="coper2">
+  <p class="note" style="margin:0 0 6px">Everyone's scores averaged into one result (${c.n} people${c.wn&&c.wn<c.n?', '+c.wn+' with Working Genius':''}). It shows the company's overall personality, not any one person.</p>
+  <div class="cohead"><div>
+  <p class="note" style="margin:0">Point One's combined type</p><div class="ccode">${escH(c.type)}</div>
+  ${t?`<h3 style="margin:4px 0 6px">${escH(t[0])}${c.fifth==='C'?', calm under pressure':', stress-aware'}</h3><p style="margin:0 0 8px">${WE(t[1])}</p>`:''}
+  ${close.length?`<p class="note" style="margin:0"><b>Close calls:</b> ${close.join(', ')}. The company is split here, so both sides show up depending on who is in the room.</p>`:''}
+  </div><div class="bars">${bars}</div></div>
+  ${g.length?`<div class="cowg"><b>Company Geniuses</b>${g.map(o=>'<span class="gc">'+WGT[o.k].n+' '+o.pct+'%</span>').join('')}<b style="margin-left:10px">Frustrations</b>${f.map(o=>'<span class="fc">'+WGT[o.k].n+' '+o.pct+'%</span>').join('')}</div>`:''}
   <div class="cgrid">
   ${p?`<div><h4>At our best</h4><p>${WE(p.best)}</p></div>`:''}
   ${t?`<div><h4>Natural strengths</h4><p>${WE(t[2])}</p>${g.length?`<p>The work that gives the company energy: ${g.map(o=>WGT[o.k].n+' ('+escH(WGT[o.k].sum.toLowerCase().replace(/\.$/,''))+')').join('; ')}.</p>`:''}</div>`:''}
@@ -2163,11 +2175,12 @@ const teamOf=r=>{const ro=roleOf(r.title);return ro?ro.n:(r.title?'Other roles':
 const personKey=r=>(r.email||'').toLowerCase()||String(r.name||'').replace(/\s*\([^)]*\)\s*$/,'').trim().toLowerCase();
 const tagOf=r=>r.tag||((String(r.name||'').match(/\(([^)]*)\)\s*$/)||[])[1]||'');
 const SECN={'sec-person':'The whole company described as if it were one person.','sec-lean':'Where the team falls on each scale, and the types on the team.','sec-wg':'Which kinds of work give the team energy, and which drain it.','sec-bal':'Gaps in the mix and what would round the team out.','sec-pairs':'People whose strengths cover each other.','sec-watch':'Opposite styles that should agree up front on how to decide and plan.','sec-team':'Each team\'s mix, strengths, gaps and what its work asks for.','sec-mgr':'How to lead this team as a whole.','sec-people':'Search for a person to see their strengths, weaknesses and how to manage them.','sec-taken':'Who on the staff list has taken the test, and who has not yet.'};
-function sec(id,title,body,note){return `<details class="dsec" id="${id}"><summary><h2>${title}${note?' <span class="note" style="font-size:.6em;font-weight:400">· '+note+'</span>':''}</h2><span class="sn note">${SECN[id]||''}</span></summary>${body}</details>`}
-function teamCards(rows){
-  const tm={};rows.forEach(r=>{const t=teamOf(r);(tm[t]=tm[t]||[]).push(r)});
+const SECFIX=new Set([]);
+function sec(id,title,body,note){if(SECFIX.has(id))return `<div class="dsec" id="${id}"><h2 style="margin:0">${title}</h2><span class="sn note">${SECN[id]||''}</span>${body}</div>`;return `<details class="dsec" id="${id}"><summary><h2>${title}${note?' <span class="note" style="font-size:.6em;font-weight:400">· '+note+'</span>':''}</h2><span class="sn note">${SECN[id]||''}</span></summary>${body}</details>`}
+function teamCards(rows,byTitle){
+  const tm={};rows.forEach(r=>{const t=byTitle?((r.title||'').trim()||'No title listed'):teamOf(r);(tm[t]=tm[t]||[]).push(r)});
   return Object.entries(tm).sort((a,b)=>b[1].length-a[1].length).map(([t,ps])=>{
-    const ro=ROLES.find(x=>x.n===t),n=ps.length;
+    const ro=byTitle?roleOf(t):ROLES.find(x=>x.n===t),n=ps.length;
     const lean=S.map((s2,i)=>{const a=ps.filter(p=>p.pcts[i]>=50).length;return a*2===n?'–':a*2>n?s2.a:s2.b}).join('');
     const tc={};ps.forEach(p=>{const k=p.type.slice(0,4);tc[k]=(tc[k]||0)+1});
     const wgp=ps.filter(p=>p.wg),gc={},fc={};WORDER.forEach(k=>{gc[k]=wgp.filter(p=>gen(p).includes(k)).length;fc[k]=wgp.filter(p=>fru(p).includes(k)).length});
@@ -2178,11 +2191,77 @@ function teamCards(rows){
       const gHas=ro.G.filter(k=>gc[k]),gMiss=ro.G.filter(k=>!gc[k]&&wgp.length);
       fit=`<p><b>What this work asks for:</b> ${escH(ro.why)}.</p><p>${has.length?'The team already leans '+has.join(', ')+', which fits. ':''}${miss.length?'It leans away from '+miss.join(', ')+' here: '+miss.map(l=>SUP[l]).join('; ')+'. ':''}${gHas.length?'Energy this work needs that the team has: '+gHas.map(k=>WGT[k].n).join(', ')+'. ':''}${gMiss.length?'<b>Missing:</b> no one here has '+gMiss.map(k=>WGT[k].n).join(' or ')+' as a Genius, so share that work or borrow it from another team.':''}</p>`}
     return `<details class="card mgr"><summary><b>${escH(t)}</b> <span class="note">· ${n} ${n===1?'person':'people'} · leans ${escH(lean)}</span></summary>
-    <p><b>People:</b> ${ps.map(p=>escH(p.name)+' <span class="note">('+escH(p.type)+(p.title?', '+escH(p.title):'')+')</span>').join('; ')}</p>
+    ${byTitle&&ro?`<p class="note">Team: ${escH(ro.n)}</p>`:''}<p><b>People</b> <span class="note">(click a name for their full profile)</span>: ${ps.map(p=>'<button class="linkbtn goperson" data-name="'+escH(p.name)+'">'+escH(p.name)+'</button> <span class="note">('+escH(p.type)+(p.title&&!byTitle?', '+escH(p.title):'')+')</span>').join('; ')}</p>
     <p><b>Types:</b> ${Object.entries(tc).sort((a,b)=>b[1]-a[1]).map(([k,c])=>escH(k)+' '+escH(T[k]?T[k][0]:'')+(c>1?' ×'+c:'')).join(', ')}</p>
     ${topG.length?`<p><b>Strongest Geniuses:</b> ${topG.map(k=>WGT[k].n+' ('+gc[k]+')').join(', ')}${gaps.length?' · <b>No one has:</b> '+gaps.map(k=>WGT[k].n).join(', '):''}</p>`:''}
     <p><b>Under pressure:</b> ${calm} calm (C), ${n-calm} stress-aware (R).</p>${fit}</details>`}).join('');
 }
+// ===== People map and full management guide =====
+const MGX={
+ meet:{t:'Running meetings',E:'People who lean E think out loud. Keep meetings interactive: open the floor early, use quick round-robins, and allow some back-and-forth before deciding. Keep a parking lot so talk does not take over the agenda.',I:'People who lean I think before speaking. Send the agenda and the questions a day ahead, give a minute of quiet thinking before asking for input, and invite written follow-ups for ideas that come later. Do not read silence as agreement.'},
+ comm:{t:'Communicating',N:'People who lean N want the big picture first. Start with the why, then the details. Connect each task to where the company is going. Put the specifics in writing so they do not get lost.',S:'People who lean S want the facts and steps first. Lead with the specifics. Use examples from past jobs, and be exact about what, when and who. Explain the bigger goal briefly so the steps make sense.'},
+ decide:{t:'Making decisions',T:'For people who lean T, decisions land best with clear criteria, numbers and reasons. Say plainly what was decided and why. Remember to name who is affected and thank the people who made it work.',F:'For people who lean F, decisions land best when they see who is affected and how. Ask for input before deciding, explain the people side of each call, and follow up on how it landed.'},
+ plan:{t:'Planning and deadlines',J:'People who lean J like a plan. Set deadlines early, keep schedules steady, and give as much notice as you can before changes. When plans must change, say why and what stays the same.',P:'People who lean P like room to adapt. Keep plans light, set only the deadlines that matter, and add a few firm checkpoints so work does not pile up at the end.'},
+ change:{t:'Leading change',N:'People who lean N welcome new ideas, but rollouts can skip steps. Pair every change with a checklist, a clear owner for the details, and a date to review how it went.',S:'People who lean S want proof before a change. Show how it worked on another job, roll it out in stages, keep what already works, and give people the steps in writing.'},
+ recog:{t:'Recognition and feedback',T:'People who lean T want to be recognized for skill and results: be specific about what was done well and why it mattered. Give feedback straight, early and with reasons. Do not skip the thank-you.',F:'People who lean F want to be recognized for effort and as a person: thank people often, by name and for something specific. Give hard feedback privately and kindly, with a clear way forward.'},
+ stress:{t:'Busy weeks and stress',C:'People who lean C stay calm under pressure, which helps in heavy bid weeks. The risk is that stress builds quietly and people do not say when they are stretched. Ask directly, check workloads, and watch for missed details.',R:'People who lean R feel pressure strongly. Protect them with clear priorities, early notice of deadlines and fewer surprises. In crunch weeks, check in daily, cut low-value work, and recognize the extra effort afterward.'}};
+const MGKEY={meet:0,comm:1,decide:2,plan:3,change:1,recog:2,stress:4};
+const nmF=r=>escH(r.name);
+function relWhy(r,o){const good=[],bad=[],R=nmF(r),O=nmF(o);
+  WORDER.forEach(k=>{const n=WGT[k].n;
+    if(gen(o).includes(k)&&fru(r).includes(k))good.push([2,O+' has '+n+' as a Genius, the kind of work that drains '+R+'. Hand that part to them.']);
+    if(gen(r).includes(k)&&fru(o).includes(k))good.push([2,R+' covers '+O+' on '+n+' work, which drains '+O+'.']);
+    if(gen(r).includes(k)&&gen(o).includes(k))good.push([1,'Both get energy from '+n+' work, so they make strong partners on it.']);
+    if(fru(r).includes(k)&&fru(o).includes(k))bad.push([1,'Both are drained by '+n+' work, so it can get dropped when they work together. Give it a clear owner or a checklist.'])});
+  const strong=(x,i)=>Math.abs(x.pcts[i]-50)>=10,opp=i=>(r.pcts[i]-50)*(o.pcts[i]-50)<0&&strong(r,i)&&strong(o,i);
+  if(opp(0))bad.push([1,'One talks things out, the other thinks first. Give the quieter one time before asking for an answer, and let the talker think out loud.']);
+  if(opp(1))bad.push([1,'One starts from the big picture, the other from the facts and steps. Agree up front on both the goal and the details.']);
+  if(opp(2))bad.push([2,'One leads with logic, the other with people. Agree on how decisions get made, and cover both the reasons and the people impact.']);
+  if(opp(3))bad.push([2,'One plans ahead, the other adapts as they go. Set shared deadlines and a few firm checkpoints so neither feels boxed in or left hanging.']);
+  if(r.pcts[4]<40&&o.pcts[4]<40)bad.push([1,'Both feel pressure strongly, so stress can bounce between them in crunch weeks. Keep priorities clear and check in with both.']);
+  const same=[0,1,2,3].filter(i=>(r.pcts[i]-50)*(o.pcts[i]-50)>0&&strong(r,i)&&strong(o,i));
+  if(same.length>=3)good.push([1,'Similar styles ('+same.map(i=>LT(r,i)).join(', ')+'), so they understand each other quickly. Watch for blind spots they share.']);
+  else{const comp=[1,2].filter(i=>opp(i));if(comp.length&&good.length)good.push([1,'Their different styles can balance each other once they agree how they will work.'])}
+  return {good,bad,gs:good.reduce((a,x)=>a+x[0],0),bs:bad.reduce((a,x)=>a+x[0],0)}}
+function relMapHTML(rows){if(rows.length<2)return '<p>Not enough results yet.</p>';
+  const list=rows.map((r,i)=>({r,i})).sort((a,b)=>a.r.name.localeCompare(b.r.name));
+  return '<div class="relmap"><p class="note">Pick a person to see who they work well with and on what, and who they may clash with and why. Click any name to move them to the middle.</p><label class="p1lab">Pick a person <select id="relsel">'+list.map(x=>'<option value="'+x.i+'">'+escH(x.r.name)+'</option>').join('')+'</select></label><div id="relbody"></div></div>'}
+function relRender(rows,i){const r=rows[i],B=$('relbody');if(!r||!B)return;$('relsel').value=i;
+  const others=rows.map((o,j)=>({o,j,w:relWhy(r,o)})).filter(x=>x.o!==r);
+  const good=others.filter(x=>x.w.gs>0).sort((a,b)=>b.w.gs-a.w.gs||a.w.bs-b.w.bs);
+  const bad=others.filter(x=>x.w.bs>0).sort((a,b)=>b.w.bs-a.w.bs);
+  const item=(x,side)=>'<div class="titem '+side+'"><div><button class="linkbtn relgo" data-i="'+x.j+'">'+escH(x.o.name)+'</button> <span class="note">'+escH(x.o.type)+(x.o.title?' · '+escH(x.o.title):'')+'</span></div><ul>'+(side==='good'?x.w.good:x.w.bad).map(y=>'<li>'+y[1]+'</li>').join('')+'</ul></div>';
+  const col=(arr,side)=>{const top=arr.slice(0,8),rest=arr.slice(8);return top.map(x=>item(x,side)).join('')+(rest.length?'<details class="tmore"><summary>'+rest.length+' more</summary>'+rest.map(x=>item(x,side)).join('')+'</details>':'')+(arr.length?'':'<p class="note">'+(side==='good'?'No clear matches yet. More results will fill this in.':'No likely clashes with anyone so far.')+'</p>')};
+  const t4=r.type.slice(0,4);
+  B.innerHTML='<div class="tmap"><div class="tcol good"><h3>Works well with <span class="note">('+good.length+')</span></h3>'+col(good,'good')+'</div><div class="tcenter"><div class="tnode"><b>'+escH(r.name)+'</b><span class="ccode2">'+escH(r.type)+'</span><span class="note">'+escH(T[t4]?T[t4][0]:'')+'</span>'+(r.title?'<span class="note">'+escH(r.title)+'</span>':'')+(gen(r).length?'<span class="note">Genius: '+gen(r).map(k=>WGT[k].n).join(', ')+'</span><span class="note">Drained by: '+fru(r).map(k=>WGT[k].n).join(', ')+'</span>':'')+'<button class="ghost goperson" data-name="'+escH(r.name)+'">Full profile</button></div></div><div class="tcol bad"><h3>May not mesh <span class="note">('+bad.length+')</span></h3>'+col(bad,'bad')+'</div></div>';
+  B.querySelectorAll('.relgo').forEach(b=>b.onclick=()=>relRender(rows,+b.dataset.i));
+  B.querySelectorAll('.goperson').forEach(b=>b.onclick=()=>{const nm=b.dataset.name;document.querySelector('#dashview button[data-v="people"]').click();setTimeout(()=>{const p=[...document.querySelectorAll('.pplpick')].find(x=>x.textContent===nm);if(p)p.click()},60)})}
+function wireRel(rows){const s=$('relsel');if(!s)return;s.onchange=()=>relRender(rows,+s.value);relRender(rows,+s.value)}
+function mgrFullHTML(rows){const n=rows.length;if(!n)return '';
+  const names=a=>a.length?a.map(r=>escH(r.name)).join(', '):'no one yet';
+  const sideOf=(i,a)=>rows.filter(r=>(r.pcts[i]>=50)===a);
+  const lean=i=>{const a=sideOf(i,true).length;return {a,b:n-a,pa:Math.round(a/n*100),split:Math.abs(a/n-.5)<.1,maj:a>=n-a?S[i].a:S[i].b}};
+  const cards=Object.keys(MGX).map(key=>{const m=MGX[key],i=MGKEY[key],L=lean(i),A=S[i].a,Bl=S[i].b;
+    const head='<p class="note"><b>'+L.a+' lean '+A+'</b> ('+L.pa+'%) · <b>'+L.b+' lean '+Bl+'</b> ('+(100-L.pa)+'%)</p>';
+    const body=L.split?'<p><b>The team is split here, so do both.</b></p><p>'+m[A]+'</p><p>'+m[Bl]+'</p>':'<p><b>The team leans '+L.maj+'.</b> '+m[L.maj]+'</p>';
+    const minL=L.maj===A?Bl:A,min=sideOf(i,minL===A);
+    const mino=!L.split&&min.length?'<p class="note"><b>Don\'t lose the '+minL+' side</b> ('+names(min.slice(0,8))+(min.length>8?' and '+(min.length-8)+' more':'')+'). '+m[minL]+'</p>':'';
+    return '<div class="mgcard"><h3>'+m.t+'</h3>'+head+body+mino+'</div>'}).join('');
+  // Working Genius flow
+  const wr=rows.filter(r=>r.wg);let flow='';
+  if(wr.length){flow='<h3 style="margin-top:18px">Where work gets stuck</h3><p class="note">Every job moves from ideas, to deciding and rallying, to finishing. Stages with few Geniuses are where work stalls. Give each stage an owner who enjoys it.</p><div class="grid3">'+STAGES.map(([st,x,y])=>{const g=wr.filter(r=>gen(r).some(k=>k===x||k===y)),f=wr.filter(r=>fru(r).some(k=>k===x||k===y));const weak=g.length<f.length;
+    return '<div class="mgcard"><h4>'+st+' <span class="note">('+WGT[x].n+', '+WGT[y].n+')</span></h4><p class="note">'+WGSTAGE[st]+'</p><p><b>'+g.length+'</b> with a Genius here · <b>'+f.length+'</b> drained by it</p><p><b>Natural owners:</b> '+names(g.slice(0,8))+(g.length>8?' and more':'')+'</p>'+(weak?'<p class="warnline">This stage is short-handed. Expect work to stall here: set checklists, deadlines and a named owner.</p>':'<p class="note">Well covered.</p>')+'</div>'}).join('')+'</div>';
+    flow+='<div class="grid2" style="margin-top:12px">'+WORDER.map(k=>{const g=wr.filter(r=>gen(r).includes(k)),f=wr.filter(r=>fru(r).includes(k));return '<div class="mgcard"><h4>'+WGT[k].n+'</h4><p class="note">'+escH(WGT[k].sum)+'</p><p><b>Give this work to:</b> '+names(g)+'</p><p><b>Avoid loading it on:</b> '+names(f)+'</p></div>'}).join('')+'</div>'}
+  // stress watch list
+  const rs=rows.filter(r=>r.pcts[4]<40).sort((a,b)=>a.pcts[4]-b.pcts[4]),cs=rows.filter(r=>r.pcts[4]>=60);
+  const stressL='<h3 style="margin-top:18px">Who to check on in busy weeks</h3><div class="grid2"><div class="mgcard"><h4>Feel pressure most</h4><p>'+names(rs.slice(0,12))+(rs.length>12?' and '+(rs.length-12)+' more':'')+'</p><p class="note">Give them early notice, clear priorities and a quick daily check-in during crunch weeks.</p></div><div class="mgcard"><h4>Stay calmest</h4><p>'+names(cs.slice(0,12))+(cs.length>12?' and more':'')+'</p><p class="note">Good people to steady the room, but ask them directly how they are doing: they may not say when they are stretched.</p></div></div>';
+  // by team
+  const tm={};rows.forEach(r=>{const t=teamOf(r);(tm[t]=tm[t]||[]).push(r)});
+  const teamL='<h3 style="margin-top:18px">Team by team</h3><div class="grid2">'+Object.entries(tm).sort((a,b)=>b[1].length-a[1].length).map(([t,ps])=>{const m=ps.length,code=S.map((s2,i)=>{const a=ps.filter(p=>p.pcts[i]>=50).length;return a*2===m?'–':a*2>m?s2.a:s2.b}).join('');
+    const tips=[0,1,2,3,4].map(i=>{const a=ps.filter(p=>p.pcts[i]>=50).length;return [Math.abs(a/m-.5),a*2>m?S[i].a:S[i].b]}).filter(x=>x[0]>=.1).sort((a,b)=>b[0]-a[0]).slice(0,2).map(x=>TEAMMGR[x[1]]);
+    return '<div class="mgcard"><h4>'+escH(t)+' <span class="note">· '+m+' · leans '+escH(code)+'</span></h4>'+(tips.length?'<ul>'+tips.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'<p class="note">Evenly mixed: give both structure and room.</p>')+'</div>'}).join('')+'</div>';
+  return '<div class="card"><h3 style="margin-top:0">The short version</h3><ul>'+teamMgr(rows).map(t=>'<li>'+t+'</li>').join('')+'</ul></div><div class="mggrid">'+cards+'</div>'+flow+stressL+teamL}
+
 function renderDash(allRows){
   const rows=phaseRows(allRows);
   const n=rows.length,B=$('dashbody');P1.dashRows=allRows;const mode=P1.dashMode||'all';
@@ -2237,16 +2316,18 @@ function renderDash(allRows){
   <h3>Types on the team</h3><div class="chips">${Object.entries(types).sort((x,y)=>y[1]-x[1]).map(([t,c])=>`<span class="chip"><b>${escH(t)}</b> ${escH(T[t]?T[t][0]:'')} · ${c}</span>`).join('')}</div>`)}
   ${withWG.length?sec('sec-wg','Working Genius across the team',`<div class="grid3">${WORDER.map(k=>`<div class="card" style="border-top:6px solid ${WGX[k][1]}"><h3>${WGT[k].n}</h3><p class="note">${WGX[k][0]}</p><p><b>${gCount[k]}</b> Genius · <b>${fCount[k]}</b> Frustration</p></div>`).join('')}</div>`):''}
   ${sec('sec-bal','What would balance or strengthen the team',bal.map(t=>`<div class="card"><p>${t}</p></div>`).join(''))}
-  ${sec('sec-pairs','Who works well together',`<p class="note">Pairs where one person's Genius covers the other's Frustration. They tend to hand work off well.</p>${comp.length?comp.map(p=>`<div class="card"><p><b>${escH(p.a.name)}</b> + <b>${escH(p.b.name)}</b>: cover each other on ${p.cover.map(k=>WGT[k].n).join(', ')}.</p></div>`).join(''):'<p>Not enough Working Genius results yet.</p>'}`)}
+  ${sec('sec-pairs','Who works well together',`${relMapHTML(rows)}<details class="tmore" style="margin-top:14px"><summary>All strong pairs</summary><p class="note">Pairs where one person's Genius covers the other's Frustration. They tend to hand work off well.</p>${comp.length?comp.map(p=>`<div class="card"><p><b>${escH(p.a.name)}</b> + <b>${escH(p.b.name)}</b>: cover each other on ${p.cover.map(k=>WGT[k].n).join(', ')}.</p></div>`).join(''):'<p>Not enough Working Genius results yet.</p>'}</details>`)}
   ${sec('sec-watch','Pairs to set expectations with',`<p class="note">Strongly opposite styles on deciding (T/F) or planning (J/P). Not a problem, just a place to agree up front on how you will decide and how you will plan.</p>
   ${watch.length?watch.map(p=>`<div class="card"><p><b>${escH(p.a.name)}</b> (${escH(p.a.type)}) and <b>${escH(p.b.name)}</b> (${escH(p.b.type)}): ${p.watch.map(i=>i===2?'one leads with logic, the other with people':'one plans ahead, the other adapts as they go').join('; ')}.</p></div>`).join(''):'<p>No strongly opposite pairs right now.</p>'}`)}
-  ${sec('sec-team','Teams',`<p class="note">People are grouped into teams by job title. Click a team to see its mix, strengths, gaps and what its work asks for.</p>${teamCards(rows)}<h3>By job title</h3><div class="grid2">${roleHTML}</div>`)}
-  ${sec('sec-mgr','How to manage this team',`<div class="card">${'<ul>'+teamMgr(rows).map(t=>'<li>'+t+'</li>').join('')+'</ul>'}</div>`)}
+  ${sec('sec-team','Teams',`<p class="note">People are grouped into teams by job title. Click a team to see its mix, strengths, gaps and what its work asks for.</p>${teamCards(rows)}<h3>By job title</h3><p class="note">Click a job title for its people, mix, strengths, gaps and what the role asks for.</p>${teamCards(rows,true)}`)}
+  ${sec('sec-mgr','How to manage this team',mgrFullHTML(rows))}
   ${sec('sec-people','People: strengths, weaknesses and how to manage and develop them',`<p class="note">Click a name to open. Built from each person's type, Working Genius and job title. Skill, experience and interest matter more than type.</p>
   <input class="mgrfind" id="mgrfind" data-hide="1" placeholder="Search by name, role or type"><p class="note" id="mgrhint">Type a name, job title or type to see their card. To browse everyone, use the Employee profiles tab.</p>
   <div id="mgrlist">${rows.map(r=>mgrCard(r,null,pairs)).join('')}</div>`)}
   ${staffN?sec('sec-taken','Who has taken it',`<p><b>${staffN-nt.length} of ${staffN}</b> people on the staff list have taken it${n>staffN-nt.length?` (${n} results in all)`:''}.</p>${nt.length?`<p class="note">Not yet: ${nt.map(p=>escH(p.name)).join(', ')}</p>`:''}`,(staffN-nt.length)+' of '+staffN):''}`;
   mgrSearch();
+  wireRel(rows);
+  B.querySelectorAll('.goperson').forEach(b=>b.onclick=e=>{e.preventDefault();const nm=b.dataset.name;document.querySelector('#dashview button[data-v="people"]').click();setTimeout(()=>{const p=[...document.querySelectorAll('.pplpick')].find(x=>x.textContent===nm);if(p)p.click()},60)});
   B.querySelectorAll('.sumcard').forEach(b=>b.onclick=()=>{const d=$(b.dataset.go);if(d){d.open=true;d.scrollIntoView({behavior:'smooth'})}});
   $('dashcopy').onclick=()=>{const txt=['POINT ONE TEAM PERSONALITY SUMMARY (team development only)',new Date().toLocaleString(),'People: '+n,'',
     ...letters.map(L=>`${L.s.a}/${L.s.b}: ${L.a} ${L.s.a}, ${L.b} ${L.s.b}, average ${L.avg}`),'',
