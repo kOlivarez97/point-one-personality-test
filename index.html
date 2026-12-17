@@ -117,6 +117,7 @@ details.tmore>summary{cursor:pointer;font-weight:700;margin:6px 0}
 .srchwrap{position:relative;display:inline-block;min-width:min(420px,100%);vertical-align:middle}.srchin{width:100%;font:inherit;font-size:15px;padding:8px 12px;border:2px solid #c9d2e3;border-radius:10px;background:#fff}.srchin:focus{outline:none;border-color:#3f6e9a}.srchsug{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:30;background:#fff;border:1px solid #c9d2e3;border-radius:10px;box-shadow:0 8px 24px rgba(20,30,60,.15);max-height:320px;overflow:auto;padding:4px}.srchsug button{display:block;width:100%;text-align:left;font:inherit;font-size:14px;font-weight:400;background:none;border:0;border-radius:8px;padding:7px 10px;cursor:pointer;color:inherit}.srchsug button small{color:#6b7280;margin-left:6px}.srchsug button.on,.srchsug button:hover{background:#eef2fa}.srchsug .none{padding:8px 10px;color:#6b7280}
 .rrow.mpick.on{outline:2px solid #3f6e9a;background:#eef2fa}
 .pdk .wgrow{grid-template-columns:1.4em minmax(0,8em) minmax(0,1fr) 3em;gap:8px;margin:0 0 4px;font-size:14px}.pdk .wgrow .nm small{font-size:11.5px}.pdk .wgrow .wgb{height:9px}.pdk .wgrow .pct{font-size:13px}
+.tip{cursor:help}.lab .tip{position:relative}.tip:hover{z-index:45}.tip:hover::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:0;width:max-content;max-width:300px;white-space:normal;text-align:left;background:#1b2a55;color:#fff;font-size:12.5px;font-weight:400;line-height:1.4;padding:8px 10px;border-radius:8px;z-index:45;pointer-events:none;box-shadow:0 6px 18px rgba(20,30,60,.25)}.tip.tipr:hover::after{left:auto;right:0}.tip.tipc:hover::after{left:50%;transform:translateX(-50%);bottom:calc(100% + 10px)}.track .tip.tipc::before{content:"";position:absolute;inset:-8px}
 .pdk{cursor:pointer;transition:box-shadow .15s,transform .15s}.pdk:hover{box-shadow:0 0 0 2px #3f6e9a;transform:translateY(-1px)}.pdmore{float:right;font-size:13px;font-weight:600;color:#3f6e9a}
 .pdeep h3{margin:16px 0 6px;color:#1b2a55}.pdeep ul{margin:4px 0;padding-left:20px}.pdeep li{margin:4px 0}.pdl{background:#f6f7fb;border-radius:10px;padding:8px 12px;margin:8px 0}.pdl p{margin:4px 0}
 .devnote{margin:10px 0 4px;padding:8px 12px;border-left:4px solid #c96f08;border-radius:6px;background:var(--card);font-size:.85em}
@@ -371,14 +372,14 @@ body.inside header{background:var(--navy)!important}
 <div class="card p1box" id="p1box">
 <p id="p1wait" class="note">Checking your Point One sign-in…</p>
 <div id="p1signed" hidden>
-<p>Signed in as <b id="p1who"></b>.</p>
-<label class="p1lab">First name<input id="p1first" maxlength="40" autocomplete="given-name"></label>
-<label class="p1lab">Last name<input id="p1last" maxlength="40" autocomplete="family-name"></label>
+<h3 style="margin-top:0">Save to Point One results</h3><p>Signed in as <b id="p1who"></b>.</p>
+<div id="p1names"><label class="p1lab">First name<input id="p1first" maxlength="40" autocomplete="given-name"></label>
+<label class="p1lab">Last name<input id="p1last" maxlength="40" autocomplete="family-name"></label></div>
 <input type="hidden" id="p1role">
 <p class="note" id="p1rolenote" hidden></p>
 <label class="p1check"><input type="checkbox" id="p1consent"> <span>I agree to have my name, role and results saved. Point One uses this test for team development. Results are seen only by managers. They are used to understand team strengths and how we work together, not for hiring, pay, promotion or discipline decisions. Taking part is voluntary and I can delete my results at any time.</span></label>
 <p class="note" id="p1saved"></p>
-<div class="nav"><button class="ghost" id="p1del" hidden>Delete my saved results</button></div>
+<div class="nav"><button class="go" id="p1save">Save my results</button><button class="ghost" id="p1del" hidden>Delete my saved results</button></div>
 <p class="warn" id="p1msg"></p>
 </div>
 <p id="p1none" hidden class="note">When you finish, use <b>Submit to Point One</b> at the end to send your results to Point One. It opens a Point One Microsoft Form with your results already filled in. Just click Submit. If the form asks you to sign in, use your Point One Microsoft account (the same one you use for Outlook and Teams).</p>
@@ -1711,24 +1712,23 @@ async function initCloud(){
     P1.admin=!!(await user.canEdit());
     const me=await user.me();$('p1who').textContent=(me&&me.name)||'your Point One account';
     P1.ek=ekey(me&&me.email);P1.email=String((me&&me.email)||'').toLowerCase();
-    {const np=String((me&&me.name)||'').trim().split(/\s+/).filter(Boolean);if(np.length>1){$('p1first').value=np[0];$('p1last').value=np[np.length-1]}}
+    {const np=String((me&&me.name)||'').trim().split(/\s+/).filter(Boolean);if(np.length>1){$('p1first').value=np[0];$('p1last').value=np[np.length-1]}else if(np.length)$('p1first').value=np[0];
+     const cap=w=>w?w.charAt(0).toUpperCase()+w.slice(1):'',lp=P1.email.split('@')[0].split(/[._]/).filter(Boolean);if(lp.length>1){if(!$('p1first').value)$('p1first').value=cap(lp[0]);if(!$('p1last').value)$('p1last').value=cap(lp[lp.length-1])}
+     p1names()}
     $('hdrdash').hidden=!P1.admin;
     const snap=await db.doc('results/'+P1.id).get();
-    if(snap.exists){const d=snap.data();$('p1role').value=d.role||'';if(d.first)$('p1first').value=d.first;if(d.last)$('p1last').value=d.last;$('p1consent').checked=!!d.consent;$('p1saved').textContent='You have results saved from '+new Date(d.date).toLocaleDateString()+'. Taking a test again replaces them.';$('p1del').hidden=false}
+    if(snap.exists){const d=snap.data();$('p1role').value=d.role||'';if(d.first)$('p1first').value=d.first;if(d.last)$('p1last').value=d.last;p1names();$('p1consent').checked=!!d.consent;$('p1saved').textContent='You have results saved from '+new Date(d.date).toLocaleDateString()+'. Taking a test again replaces them.';$('p1del').hidden=false}
     if(P1.ek){try{const d=await db.doc('directory/'+P1.ek).get();if(d.exists){const x=d.data();if(!$('p1role').value&&x.title){$('p1role').value=x.title;$('p1rolenote').textContent='Filled in from the Point One staff list. Change it if it is out of date.'}}}catch(e){}}
     cloudState('ok');
   }catch(e){clearTimeout(t);cloudState('none')}
 }
+function p1names(){const a=$('p1first').value.trim(),b=$('p1last').value.trim();$('p1names').hidden=!!(a&&b);if(a&&b)$('p1who').textContent=a+' '+b}
 function cloudState(s){
   $('p1signed').hidden=s!=='ok';$('p1none').hidden=s!=='none';$('p1wait').hidden=true;
 }
-document.addEventListener('click',e=>{
-  const b=e.target.closest('[data-mode]');if(!b||b.closest('#res'))return;
-  if(!P1.ready)return;
-  const miss=!$('p1first').value.trim()||!$('p1last').value.trim()?'Please fill in your first and last name before you start.':!$('p1consent').checked?'Please read and check the box above before you start.':'';
-  if(miss){e.stopImmediatePropagation();e.preventDefault();$('p1msg').textContent=miss;$('p1box').scrollIntoView({behavior:'smooth',block:'center'})}
-},true);
 ['p1consent','p1first','p1last','p1role'].forEach(id=>$(id).addEventListener('input',()=>{$('p1msg').textContent=''}));
+$('p1save').onclick=()=>{const e=viewEntry||latest();if(!P1.ready){$('p1msg').textContent='You are not signed in, so use Submit to Point One above instead.';return}if(!e){$('p1msg').textContent='Take the test first.';return}if(!$('p1first').value.trim()||!$('p1last').value.trim()){$('p1names').hidden=false;$('p1msg').textContent='Please add your first and last name.';return}if(!$('p1consent').checked){$('p1msg').textContent='Please check the box first.';return}$('p1msg').textContent='';cloudSave(e,load(WGK))};
+$('subbox').after($('p1box'));
 $('p1del').onclick=async()=>{
   if(!P1.ready||!confirm('Delete your saved results from the Point One results? This cannot be undone.'))return;
   try{await P1.db.doc('results/'+P1.id).delete();$('p1saved').textContent='Your saved results were deleted.';$('p1del').hidden=true}catch(e){$('p1saved').textContent='Could not delete right now. Try again later.'}
@@ -1772,7 +1772,7 @@ $('formimp').onclick=async()=>{const msg=$('formmsg');
 async function cloudSave(entry,w){
   const msg=$('cloudmsg');
   if(!P1.ready){msg.textContent='Not saved to Point One results (not signed in). Use Copy results to send them instead.';return}
-  if(!$('p1consent').checked){msg.textContent='Not saved to Point One results, because the consent box was not checked.';return}
+  if(!$('p1consent').checked){msg.textContent='';return}
   const wg=w?wgScore(w).map(o=>({k:o.k,pct:o.pct})):null;
   const first=$('p1first').value.trim().slice(0,40),last=$('p1last').value.trim().slice(0,40);
   const doc={uid:P1.id,ek:P1.ek||'',email:P1.email||'',first,last,name:(first+' '+last).trim(),role:$('p1role').value.trim().slice(0,80),consent:true,consentAt:new Date().toISOString(),date:entry.date,mode:entry.mode||'basic',type:entry.type,pcts:entry.pcts,parts:entry.parts||null,wg};
@@ -2239,22 +2239,25 @@ function openPDeep(r,k){
   $('dimbody').innerHTML='<p class="note" style="margin:0">'+n+' · '+escH(r.type)+(t?' · '+escH(t[0]):'')+'</p><h2>'+PDK[k]+'</h2><div class="pdeep">'+h+'</div><p class="note">For team development only. Self-reported preferences, not a judgment of ability.</p>';
   try{dl.showModal()}catch(e){dl.setAttribute('open','')}dl.scrollTop=0}
 
+// Hover text for score bars
+const sideTip=(l,nm)=>{const c=THEY(L[l].core);return l+' · '+nm+': people who lean this way '+c.replace(/^They /,'')}; 
+const dotTip=(r,i)=>{const p=r.pcts[i],l=p>=50?S[i].a:S[i].b,d=Math.abs(p-50),pc=Math.max(p,100-p);return r.name.split(' (')[0]+' leans '+l+' ('+pc+'%, '+(d>=20?'strong':d>=10?'clear':'slight')+'). '+THEY(L[l].work[0])+' '+(d<10?'This is a close call, so expect both sides.':MGL[l])};
 function personResults(r,pairs){
   const t4=r.type.slice(0,4),fifth=r.type.slice(-1),t=T[t4],p=PB[t4],sc=fromPcts(r.pcts),li=a=>'<ul>'+a.map(x=>'<li>'+escH(x)+'</li>').join('')+'</ul>';
   const close=sc.filter(x=>Math.abs(x.pct-50)<10).map(x=>x.s.a+'/'+x.s.b);
-  const bars=sc.map(x=>`<div class="bar"><div class="lab"><span><b>${x.s.a}</b> ${x.s.an}</span><span>${x.s.bn} <b>${x.s.b}</b></span></div><div class="track"><div class="mid"></div><div class="dot" style="left:${100-x.pct}%;background:${x.s.c}"></div></div><div class="note">${fmt(x.s,x.pct)} · ${x.str} preference${x.flip?' · close call':''}</div></div>`).join('');
+  const bars=sc.map((x,xi)=>`<div class="bar"><div class="lab"><span class="tip" data-tip="${escH(sideTip(x.s.a,x.s.an))}"><b>${x.s.a}</b> ${x.s.an}</span><span class="tip tipr" data-tip="${escH(sideTip(x.s.b,x.s.bn))}">${x.s.bn} <b>${x.s.b}</b></span></div><div class="track"><div class="mid"></div><div class="dot tip tipc" style="left:${100-x.pct}%;background:${x.s.c}" data-tip="${escH(dotTip(r,xi))}"></div></div><div class="note">${fmt(x.s,x.pct)} · ${x.str} preference${x.flip?' · close call':''}</div></div>`).join('');
   const code=a=>S.map((s2,i)=>a[i]>=50?s2.a:s2.b).join('');
-  const sets=r.parts&&r.parts.cw?`<div class="card pdk" data-k="settings" tabindex="0" title="Click for the full guide"><h3>Type in each setting <span class="pdmore">More ›</span></h3><div class="codes">${[['At work','cw'],['Personal life','cl'],['Under pressure','cs']].map(([n,k])=>`<div><span class="note">${n}</span><b>${code(r.parts[k])}</b></div>`).join('')}</div></div>`:'';
-  const wg=r.wg?`<div class="card pdk" data-k="wg" tabindex="0" title="Click for the full guide"><h3>Working Genius <span class="pdmore">More ›</span></h3>${r.wg.map((o,i)=>{const c=i<2?'g':i>3?'f':'c',lab=i<2?'Genius':i>3?'Frustration':'Competency';return `<div class="wgrow ${c}"><span class="n">${i+1}</span><span class="nm">${WGT[o.k].n}<small>${lab}</small></span><span class="wgb"><i style="width:${Math.max(o.pct,2)}%"></i></span><span class="pct">${o.pct}%</span></div>`}).join('')}</div>`:'<div class="card"><p class="note">No Working Genius results yet.</p></div>';
-  return `<div class="card mine pdk" data-k="overview" tabindex="0" title="Click for the full guide"><h2 style="margin-top:0">${escH(r.name)} · ${escH(r.type)} <span class="pdmore">More ›</span></h2>
+  const sets=r.parts&&r.parts.cw?`<div class="card pdk" data-k="settings" tabindex="0"><h3>Type in each setting <span class="pdmore">More ›</span></h3><div class="codes">${[['At work','cw'],['Personal life','cl'],['Under pressure','cs']].map(([n,k])=>`<div><span class="note">${n}</span><b>${code(r.parts[k])}</b></div>`).join('')}</div></div>`:'';
+  const wg=r.wg?`<div class="card pdk" data-k="wg" tabindex="0"><h3>Working Genius <span class="pdmore">More ›</span></h3>${r.wg.map((o,i)=>{const c=i<2?'g':i>3?'f':'c',lab=i<2?'Genius':i>3?'Frustration':'Competency';return `<div class="wgrow ${c}"><span class="n">${i+1}</span><span class="nm">${WGT[o.k].n}<small>${lab}</small></span><span class="wgb"><i style="width:${Math.max(o.pct,2)}%"></i></span><span class="pct">${o.pct}%</span></div>`}).join('')}</div>`:'<div class="card"><p class="note">No Working Genius results yet.</p></div>';
+  return `<div class="card mine pdk" data-k="overview" tabindex="0"><h2 style="margin-top:0">${escH(r.name)} · ${escH(r.type)} <span class="pdmore">More ›</span></h2>
   ${r.title?`<p><b>Position:</b> ${escH(r.title)} · <b>Team:</b> ${escH(teamOf(r))}</p>`:''}${r.desc?`<p class="note"><b>Job description:</b> ${escH(r.desc)}</p>`:''}
   ${t?`<h3>${escH(t[0])}${fifth==='C'?', calm under pressure':', stress-aware'}</h3><p>${escH(THEY(t[1]+' '+(L[fifth]?L[fifth].core:'')))}</p>`:''}</div>
   <p class="note pdhint">Click any card below for a full guide on that topic.</p>
-  <div class="grid2">${t?`<div class="card pdk" data-k="strengths" tabindex="0" title="Click for the full guide"><h3>Strengths <span class="pdmore">More ›</span></h3><p>${escH(THEY(t[2]))}</p>${p?`<p>${escH(THEY(p.best))}</p>`:''}</div><div class="card pdk" data-k="watch" tabindex="0" title="Click for the full guide"><h3>Watch for <span class="pdmore">More ›</span></h3><p>${escH(THEY(t[3]))}</p>${p?li(p.blind.map(THEY)):''}</div>`:''}</div>
-  <div class="card pdk" data-k="scores" tabindex="0" title="Click for the full guide"><h3>Scores <span class="pdmore">More ›</span></h3><div class="bars pbars">${bars}</div>${close.length?`<p class="note">Close calls: ${close.join(', ')}. These letters could flip on a retake.</p>`:''}</div>
-  ${r.parts&&r.parts.cw?`<div class="card pdk" data-k="settings" tabindex="0" title="Click for the full guide"><h3>Where each setting falls <span class="pdmore">More ›</span></h3><div class="bars pbars">${S.map((s2,i)=>{const v=[r.parts.cw,r.parts.cl,r.parts.cs],agree=v.filter(z=>(z[i]>=50)===(r.pcts[i]>=50)).length;return `<div class="bar"><div class="lab"><span><b>${s2.a}</b> ${s2.an}</span><span>${s2.bn} <b>${s2.b}</b></span></div><div class="track"><div class="mid"></div>${v.map((z,j)=>`<div class="mini" style="left:${100-z[i]}%">${'WLP'[j]}</div>`).join('')}<div class="dot" style="left:${100-r.pcts[i]}%;background:${s2.c};opacity:.85"></div></div><div class="note">${['At work','Personal life','Under pressure'].map((nm,j)=>nm+': '+fmt(s2,v[j][i])).join(' · ')} · ${agree} of 3 agree</div></div>`}).join('')}</div><p class="note">W = at work, L = personal life, P = under pressure. The big dot is the overall score.</p></div>`:''}
+  <div class="grid2">${t?`<div class="card pdk" data-k="strengths" tabindex="0"><h3>Strengths <span class="pdmore">More ›</span></h3><p>${escH(THEY(t[2]))}</p>${p?`<p>${escH(THEY(p.best))}</p>`:''}</div><div class="card pdk" data-k="watch" tabindex="0"><h3>Watch for <span class="pdmore">More ›</span></h3><p>${escH(THEY(t[3]))}</p>${p?li(p.blind.map(THEY)):''}</div>`:''}</div>
+  <div class="card pdk" data-k="scores" tabindex="0"><h3>Scores <span class="pdmore">More ›</span></h3><div class="bars pbars">${bars}</div>${close.length?`<p class="note">Close calls: ${close.join(', ')}. These letters could flip on a retake.</p>`:''}</div>
+  ${r.parts&&r.parts.cw?`<div class="card pdk" data-k="settings" tabindex="0"><h3>Where each setting falls <span class="pdmore">More ›</span></h3><div class="bars pbars">${S.map((s2,i)=>{const v=[r.parts.cw,r.parts.cl,r.parts.cs],agree=v.filter(z=>(z[i]>=50)===(r.pcts[i]>=50)).length;return `<div class="bar"><div class="lab"><span class="tip" data-tip="${escH(sideTip(s2.a,s2.an))}"><b>${s2.a}</b> ${s2.an}</span><span class="tip tipr" data-tip="${escH(sideTip(s2.b,s2.bn))}">${s2.bn} <b>${s2.b}</b></span></div><div class="track"><div class="mid"></div>${v.map((z,j)=>`<div class="mini tip tipc" style="left:${100-z[i]}%" data-tip="${escH(['At work','Personal life','Under pressure'][j]+': '+fmt(s2,z[i]))}">${'WLP'[j]}</div>`).join('')}<div class="dot tip tipc" style="left:${100-r.pcts[i]}%;background:${s2.c};opacity:.85" data-tip="${escH(dotTip(r,i))}"></div></div><div class="note">${['At work','Personal life','Under pressure'].map((nm,j)=>nm+': '+fmt(s2,v[j][i])).join(' · ')} · ${agree} of 3 agree</div></div>`}).join('')}</div><p class="note">W = at work, L = personal life, P = under pressure. The big dot is the overall score.</p></div>`:''}
   ${sets}${wg}
-  ${p?`<div class="grid2"><div class="card pdk" data-k="work" tabindex="0" title="Click for the full guide"><h3>How to work with them <span class="pdmore">More ›</span></h3><p>${escH(p.talk)}</p><p><b>Feedback:</b> ${escH(THEY(p.feedback))}</p></div><div class="card pdk" data-k="pressure" tabindex="0" title="Click for the full guide"><h3>Under pressure <span class="pdmore">More ›</span></h3><p><b>Signs:</b> ${escH(THEY(p.stress.looks))}</p><p><b>What helps them reset:</b> ${escH(p.stress.reset.join('; ').toLowerCase())}.</p></div></div>`:''}
+  ${p?`<div class="grid2"><div class="card pdk" data-k="work" tabindex="0"><h3>How to work with them <span class="pdmore">More ›</span></h3><p>${escH(p.talk)}</p><p><b>Feedback:</b> ${escH(THEY(p.feedback))}</p></div><div class="card pdk" data-k="pressure" tabindex="0"><h3>Under pressure <span class="pdmore">More ›</span></h3><p><b>Signs:</b> ${escH(THEY(p.stress.looks))}</p><p><b>What helps them reset:</b> ${escH(p.stress.reset.join('; ').toLowerCase())}.</p></div></div>`:''}
   <h3>Manager notes${P1.viewer&&P1.viewer!==r?' <span class="note" style="font-weight:400;font-size:14px">· compared with your '+escH(P1.viewer.type)+' result from '+new Date(P1.viewer.date).toLocaleDateString()+'</span>':''}</h3>${mgrCard(r,P1.viewer&&P1.viewer!==r?P1.viewer:null,pairs,0)}
   ${histCard(r)}
   <p class="note">Taken ${new Date(r.date).toLocaleDateString()} · ${r.tb?'test + tie-breaker':r.mode==='ctx3'?'test':'basic test'}. For team development only.</p>`;
