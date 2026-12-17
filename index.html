@@ -1621,7 +1621,7 @@ function finishRun(){
     if(bl){entry.mode='ctx3';entry.parts=bl.parts;const m=compileCtx(bl.parts,pcts);
       sc.forEach((x,i)=>{x.flip=x.flip||m.votes[i]<3;x.src=(run.scales.includes(i)?'updated by tie-breaker · ':'')+m.votes[i]+' of 3 settings agree'});
       const items=[...CTX.cw,...CTX.cl,...CTX.cs].filter(q=>q.s>=0),ca=CA?{...CA.cw,...CA.cl,...CA.cs}:null;
-      extra={label:'Your result · best of three + tie-breaker',ans:ca,pitems:items,quality:CA?qualityCtx(CA):null,last,multi:ctxMulti(bl.parts,m),ctx:{work:fromPcts(bl.parts.cw),rel:fromPcts(bl.parts.cl),stress:fromPcts(bl.parts.cs)},fac:ca?facets(items,ca):null};
+      extra={label:'Your result · test + tie-breaker',ans:ca,pitems:items,quality:CA?qualityCtx(CA):null,last,multi:ctxMulti(bl.parts,m),ctx:{work:fromPcts(bl.parts.cw),rel:fromPcts(bl.parts.cl),stress:fromPcts(bl.parts.cs)},fac:ca?facets(items,ca):null};
       if(CA)save('p1pt-lastctx',{date:entry.date,A:CA});}
     o={label:'Your result · '+(run.base?'last result + tie-breaker':'tie-breaker'),ans,quality:null,text:['TIE-BREAKER RESULTS (v3)','Taken: '+now.toLocaleString(),'Last result: '+(run.base?run.base.type+' ['+run.base.pcts.join(',')+']':'none'),'Combined type: '+type+' ('+T[type.slice(0,4)][0]+')','Combined scores: ['+pcts.join(',')+']','',
       ...run.scales.map(i=>`${S[i].a}/${S[i].b}: tie-breaker ${fc[i]}% toward ${S[i].a}`),'',
@@ -1633,7 +1633,7 @@ function finishRun(){
     pcts=m.comb;sc=fromPcts(pcts);sc.forEach((x,i)=>{x.flip=x.flip||m.votes[i]<3;x.src=m.votes[i]+' of 3 tests agree'});
     const type=sc.slice(0,4).map(x=>x.letter).join('')+'-'+sc[4].letter;
     entry={date:now.toISOString(),type,pcts,mode,parts};
-    o={label:'Your result · best of three',ans:A.t1,quality:q,last,multi:oldMulti(parts,m),text:['BEST OF THREE RESULTS (v3)','Taken: '+now.toLocaleString(),'Combined type: '+type+' ('+T[type.slice(0,4)][0]+')','',
+    o={label:'Your result · test',ans:A.t1,quality:q,last,multi:oldMulti(parts,m),text:['BEST OF THREE RESULTS (v3)','Taken: '+now.toLocaleString(),'Combined type: '+type+' ('+T[type.slice(0,4)][0]+')','',
       'Per scale, % toward first letter: self (agree test) / either-or / past-month behavior -> combined, tests agreeing:',
       ...S.map((s,i)=>`${s.a}/${s.b}: ${parts.t1[i]} / ${parts.t2[i]} / ${parts.t3[i]} -> ${pcts[i]}, ${m.votes[i]} of 3`),'',
       'Notes:',...m.ins.map(x=>'- '+x[0]),'',
@@ -1650,7 +1650,7 @@ function finishRun(){
     pcts=m.comb;sc=fromPcts(pcts);sc.forEach((x,i)=>{x.flip=x.flip||m.votes[i]<3;x.src=m.votes[i]+' of 3 settings agree'});
     const type=sc.slice(0,4).map(x=>x.letter).join('')+'-'+sc[4].letter;
     entry={date:now.toISOString(),type,pcts,mode,parts};
-    o={label:'Your result · best of three',ans:a,pitems:items,quality:q,last,multi:ctxMulti(parts,m),ctx:{work:fromPcts(parts.cw),rel:fromPcts(parts.cl),stress:fromPcts(parts.cs)},fac,text:['BEST OF THREE RESULTS (v4: work / personal life / under pressure)','Taken: '+now.toLocaleString(),'Combined type: '+type+' ('+T[type.slice(0,4)][0]+')','Type by setting: work '+m.codes.cw+', personal life '+m.codes.cl+', under pressure '+m.codes.cs,'',
+    o={label:'Your result · test',ans:a,pitems:items,quality:q,last,multi:ctxMulti(parts,m),ctx:{work:fromPcts(parts.cw),rel:fromPcts(parts.cl),stress:fromPcts(parts.cs)},fac,text:['BEST OF THREE RESULTS (v4: work / personal life / under pressure)','Taken: '+now.toLocaleString(),'Combined type: '+type+' ('+T[type.slice(0,4)][0]+')','Type by setting: work '+m.codes.cw+', personal life '+m.codes.cl+', under pressure '+m.codes.cs,'',
       'Per scale, % toward first letter: work / personal life / under pressure -> combined, settings agreeing:',
       ...S.map((s,i)=>`${s.a}/${s.b}: ${parts.cw[i]} / ${parts.cl[i]} / ${parts.cs[i]} -> ${pcts[i]}, ${m.votes[i]} of 3`),'',
       'Parts of each letter (% toward first letter):',...S.map((s,i)=>`${s.a}/${s.b}: `+fac[i].map(f=>`${f.name} ${f.pct}`).join(', ')),'',
@@ -1673,10 +1673,10 @@ function showLast(pick){
   const l=pick||latest();if(!l)return null;viewEntry=pick||null;
   const la=load(LA),a=la&&la.date===l.date?la.ans:null;
   const note='Saved result from '+new Date(l.date).toLocaleString()+': '+l.type+' ['+l.pcts.join(',')+']. Take a test again to get a fresh copyable block with every answer.';
-  if(l.mode==='best3'&&l.parts){const m=compile(l.parts),sc=fromPcts(l.pcts);sc.forEach((x,i)=>{x.flip=x.flip||m.votes[i]<3;x.src=m.votes[i]+' of 3 tests agree'});report(sc,{label:(pick?'Your result from '+new Date(l.date).toLocaleString([],{dateStyle:'short',timeStyle:'short'}):'Your last result')+' · best of three',ans:a,quality:a?quality(score(a),a):null,multi:oldMulti(l.parts,m),text:note});return sc}
+  if(l.mode==='best3'&&l.parts){const m=compile(l.parts),sc=fromPcts(l.pcts);sc.forEach((x,i)=>{x.flip=x.flip||m.votes[i]<3;x.src=m.votes[i]+' of 3 tests agree'});report(sc,{label:(pick?'Your result from '+new Date(l.date).toLocaleString([],{dateStyle:'short',timeStyle:'short'}):'Your last result')+(l.tb?' · test + tie-breaker':' · test'),ans:a,quality:a?quality(score(a),a):null,multi:oldMulti(l.parts,m),text:note});return sc}
   if(l.mode==='ctx3'&&l.parts){const m=compileCtx(l.parts,l.pcts),sc=fromPcts(l.pcts);sc.forEach((x,i)=>{x.flip=x.flip||m.votes[i]<3;x.src=m.votes[i]+' of 3 settings agree'});
     const lc=load('p1pt-lastctx'),A=lc&&lc.date===l.date?lc.A:null,items=[...CTX.cw,...CTX.cl,...CTX.cs].filter(q=>q.s>=0),a=A?{...A.cw,...A.cl,...A.cs}:null;
-    report(sc,{label:(pick?'Your result from '+new Date(l.date).toLocaleString([],{dateStyle:'short',timeStyle:'short'}):'Your last result')+' · best of three',ans:a,pitems:items,quality:A?qualityCtx(A):null,multi:ctxMulti(l.parts,m),ctx:{work:fromPcts(l.parts.cw),rel:fromPcts(l.parts.cl),stress:fromPcts(l.parts.cs)},fac:a?facets(items,a):null,text:note});return sc}
+    report(sc,{label:(pick?'Your result from '+new Date(l.date).toLocaleString([],{dateStyle:'short',timeStyle:'short'}):'Your last result')+(l.tb?' · test + tie-breaker':' · test'),ans:a,pitems:items,quality:A?qualityCtx(A):null,multi:ctxMulti(l.parts,m),ctx:{work:fromPcts(l.parts.cw),rel:fromPcts(l.parts.cl),stress:fromPcts(l.parts.cs)},fac:a?facets(items,a):null,text:note});return sc}
   if(a&&(!l.mode||l.mode==='basic')){const fs=score(a);report(fs,{label:(pick?'Your result from '+new Date(l.date).toLocaleString([],{dateStyle:'short',timeStyle:'short'}):'Your last result')+' · basic test',ans:a,quality:quality(fs,a),text:note});return fs}
   const sc=fromPcts(l.pcts);
   report(sc,{label:(pick?'Your result from '+new Date(l.date).toLocaleString([],{dateStyle:'short',timeStyle:'short'}):'Your last result')+''+(l.tb?' · includes tie-breaker':''),ans:null,quality:null,text:note});
@@ -1685,7 +1685,7 @@ function showLast(pick){
 function myResults(){const box=$('myres'),h=(load(H)||[]).slice().reverse();
   if(!h.length){box.hidden=true;return false}
   box.innerHTML='<h3>Your results</h3><p class="note" style="margin:0 0 6px">Every test you have taken in this browser, newest first. Click one to open it.</p>'+h.map((e,i)=>{const t4=String(e.type||'').slice(0,4),nm=T[t4]?T[t4][0]:'';
-    return `<button class="rrow" data-i="${i}"><span><b>${escH(e.type)}</b>${nm?' · '+escH(nm):''}<br><small>${e.mode==='ctx3'||e.mode==='best3'?'Best of three':e.mode==='tie'?'Tie-breaker':'Basic test'}${i===0?' · newest':''}</small></span><small>${new Date(e.date).toLocaleString([],{dateStyle:'medium',timeStyle:'short'})}</small></button>`}).join('');
+    return `<button class="rrow" data-i="${i}"><span><b>${escH(e.type)}</b>${nm?' · '+escH(nm):''}<br><small>${e.tb?'Test + tie-breaker':e.mode==='ctx3'||e.mode==='best3'?'Test':e.mode==='tie'?'Tie-breaker':'Basic test'}${i===0?' · newest':''}</small></span><small>${new Date(e.date).toLocaleString([],{dateStyle:'medium',timeStyle:'short'})}</small></button>`}).join('');
   box.querySelectorAll('.rrow').forEach(b=>b.onclick=()=>{const e=h[+b.dataset.i];showLast(+b.dataset.i===0?null:e)});
   box.hidden=false;return true}
 $('last').onclick=()=>{const box=$('myres');if(!box.hidden){box.hidden=true;return}if(myResults())return;if(!showLast()&&load(WGK)){view('res');document.querySelectorAll('#res .mb').forEach(e=>e.style.display='none');renderWG(null);$('out').value=wgText(load(WGK),null)}};
@@ -1742,7 +1742,7 @@ function makeSubmit(){const c=makeCode();if(!c)return '';const e=viewEntry||late
   const tg=(($('subtag')||{}).value||'').trim();
   return ['POINT ONE PERSONALITY TEST RESULTS',window.__msName?'Name: '+window.__msName+(window.__msEmail?' ('+window.__msEmail+')':''):'',tg?'Tag: '+tg:'','Type: '+e.type+(T[t4]?' ('+T[t4][0]+(fifth==='C'?', calm under pressure':', stress-aware')+')':''),'Scores: '+sc.join(' | '),'Working Genius: '+wgl,
     T[t4]?'Strengths: '+T[t4][2]:'',T[t4]?'Watch for: '+T[t4][3]:'',p?'At their best: '+THEY(p.best):'',p?'How to work with them: '+p.talk:'',
-    'Taken: '+new Date(e.date).toLocaleString([],{dateStyle:'short',timeStyle:'short'})+' ('+(e.mode==='ctx3'?'best of three':'basic test')+')','Code (for the dashboard import): '+c].filter(Boolean).join('\n')}
+    'Taken: '+new Date(e.date).toLocaleString([],{dateStyle:'short',timeStyle:'short'})+' ('+(e.tb?'test + tie-breaker':e.mode==='ctx3'?'test':'basic test')+')','Code (for the dashboard import): '+c].filter(Boolean).join('\n')}
 function readCode(s){const m=String(s).match(/P1PT1\.([A-Za-z0-9_-]+)\.([0-9a-f]{4})/);if(!m||ck(m[1])!==m[2])return null;try{const o=JSON.parse(ub64(m[1]));return Array.isArray(o.p)&&o.p.length===5&&o.t?o:null}catch(_){return null}}
 $('subbtn').onclick=async()=>{const c=makeSubmit(),msg=$('submsg');$('subcode').value=c;
   if(!c){msg.textContent='Finish the test first.';return}
@@ -2080,7 +2080,7 @@ function mgrCard(r,me,pairs,rank){
   <div><h4>Help them grow as a person</h4><p>${escH(g.length&&WGEXTRA[g[0]].home?THEY(WGEXTRA[g[0]].home)+' Ask about it; people grow fastest when work and life use the same strengths.':'Ask what they want to get better at, inside and outside work, and check in on it every month.')}</p></div>
   </div>
   ${mates.length?`<p><b>Works well with:</b> ${mates.map(escH).join(', ')}</p>`:''}
-  <p class="note">Taken ${new Date(r.date).toLocaleDateString()} · ${r.mode==='ctx3'?'best of three':'basic test'}</p></details>`;
+  <p class="note">Taken ${new Date(r.date).toLocaleDateString()} · ${r.tb?'test + tie-breaker':r.mode==='ctx3'?'test':'basic test'}</p></details>`;
 }
 function teamMgr(rows){
   const n=rows.length,out=[];
@@ -2143,7 +2143,7 @@ function personResults(r,pairs){
   ${p?`<div class="grid2"><div class="card"><h3>How to work with them</h3><p>${escH(p.talk)}</p><p><b>Feedback:</b> ${escH(THEY(p.feedback))}</p></div><div class="card"><h3>Under pressure</h3><p><b>Signs:</b> ${escH(THEY(p.stress.looks))}</p><p><b>What helps them reset:</b> ${escH(p.stress.reset.join('; ').toLowerCase())}.</p></div></div>`:''}
   ${histCard(r)}
   <h3>Manager notes</h3>${mgrCard(r,null,pairs,0)}
-  <p class="note">Taken ${new Date(r.date).toLocaleDateString()} · ${r.mode==='ctx3'?'best of three':'basic test'}. For team development only.</p>`;
+  <p class="note">Taken ${new Date(r.date).toLocaleDateString()} · ${r.tb?'test + tie-breaker':r.mode==='ctx3'?'test':'basic test'}. For team development only.</p>`;
 }
 function histCard(r){
   const all=(P1.dashRows||[]).filter(x=>personKey(x)===personKey(r)).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
