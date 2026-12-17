@@ -115,6 +115,7 @@ details.tmore>summary{cursor:pointer;font-weight:700;margin:6px 0}
 .mggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-top:12px}.mgcard{background:#f6f7fb;border-radius:12px;padding:12px 14px;border-left:5px solid #6b7fb8}.mgcard h3,.mgcard h4{margin:0 0 4px}.mgcard p{margin:6px 0}.warnline{color:#c62828;font-weight:600}
 .pbars .bar{margin:0 0 10px}.pbars .lab{font-size:13px}.pbars .track{height:8px}.pbars .dot{width:14px;height:14px;margin:-7px 0 0 -7px}.pbars .mini{width:17px;height:17px;margin:-8.5px 0 0 -8.5px;font-size:9.5px}.pbars .note{font-size:12.5px;margin-top:3px}
 .srchwrap{position:relative;display:inline-block;min-width:min(420px,100%);vertical-align:middle}.srchin{width:100%;font:inherit;font-size:15px;padding:8px 12px;border:2px solid #c9d2e3;border-radius:10px;background:#fff}.srchin:focus{outline:none;border-color:#3f6e9a}.srchsug{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:30;background:#fff;border:1px solid #c9d2e3;border-radius:10px;box-shadow:0 8px 24px rgba(20,30,60,.15);max-height:320px;overflow:auto;padding:4px}.srchsug button{display:block;width:100%;text-align:left;font:inherit;font-size:14px;font-weight:400;background:none;border:0;border-radius:8px;padding:7px 10px;cursor:pointer;color:inherit}.srchsug button small{color:#6b7280;margin-left:6px}.srchsug button.on,.srchsug button:hover{background:#eef2fa}.srchsug .none{padding:8px 10px;color:#6b7280}
+.rrow.mpick.on{outline:2px solid #3f6e9a;background:#eef2fa}
 .pdk{cursor:pointer;transition:box-shadow .15s,transform .15s}.pdk:hover{box-shadow:0 0 0 2px #3f6e9a;transform:translateY(-1px)}.pdmore{float:right;font-size:13px;font-weight:600;color:#3f6e9a}
 .pdeep h3{margin:16px 0 6px;color:#1b2a55}.pdeep ul{margin:4px 0;padding-left:20px}.pdeep li{margin:4px 0}.pdl{background:#f6f7fb;border-radius:10px;padding:8px 12px;margin:8px 0}.pdl p{margin:4px 0}
 .devnote{margin:10px 0 4px;padding:8px 12px;border-left:4px solid #c96f08;border-radius:6px;background:var(--card);font-size:.85em}
@@ -2092,12 +2093,25 @@ function teamMgr(rows){
   if(!out.length)out.push('The team is evenly split on most scales. Expect a mix of needs: give both structure and room, both talk time and quiet time.');
   return out;
 }
+// All of the viewer's own results: saved ones that match their account or email, plus tests in this browser
+function myTests(rows){const out=[],mine=[];
+  const pickRow=P1.local&&P1.id?rows.find(r=>r.id===P1.id):null,pe=pickRow&&pickRow.email?ekey(pickRow.email):'';
+  rows.forEach(r=>{const ek2=r.email?ekey(r.email):'';if((P1.id&&r.id===P1.id)||(P1.ek&&ek2===P1.ek)||(pe&&ek2===pe))mine.push(r)});
+  mine.forEach(r=>out.push({r,lab:r.tag?r.tag:(r.source==='form'?'From the Form':'Saved result')}));
+  let wl=null;try{const g=load(WGK);if(g)wl=wgScore(g).map(o=>({k:o.k,pct:o.pct}))}catch(_){}
+  const h=load(H)||[];h.forEach((e,i)=>{if(!e||!e.pcts)return;if(out.some(x=>x.r.type===e.type&&Math.abs(new Date(x.r.date)-new Date(e.date))<36e5))return;
+    out.push({r:{id:'hist_'+i,ek:'',email:'',name:'Me',source:'me',consent:true,date:e.date,mode:e.mode,tb:e.tb,type:e.type,pcts:e.pcts,parts:e.parts||null,wg:i===h.length-1?wl:null},lab:'Taken in this browser'})});
+  return out.sort((a,b)=>new Date(b.r.date)-new Date(a.r.date))}
+function myPick(rows){const t=myTests(rows);P1.myTests=t;const p=t.find(x=>x.r.id===P1.mineKey)||t[0]||null;P1.viewer=p?p.r:null;return p}
+const testKind=r=>r.tb?'Test + tie-breaker':r.mode==='ctx3'||r.mode==='best3'?'Test':'Basic test';
+function minePicker(){const t=P1.myTests||[];if(!t.length)return '';const cur=P1.viewer;
+  return '<div class="card"><h3 style="margin-top:0">Which of your results to compare</h3><p class="note">'+t.length+' result'+(t.length>1?'s':'')+' found for you. Pick one; the company comparison and the manager notes in Employee profiles both use it.</p><div class="myres">'+t.map(x=>{const t4=String(x.r.type).slice(0,4);return '<button class="rrow mpick'+(x.r===cur?' on':'')+'" data-k="'+escH(x.r.id)+'"><span><b>'+escH(x.r.type)+'</b>'+(T[t4]?' · '+escH(T[t4][0]):'')+'<br><small>'+testKind(x.r)+' · '+escH(x.lab)+(x.r===cur?' · in use':'')+'</small></span><small>'+new Date(x.r.date).toLocaleString([],{dateStyle:'medium',timeStyle:'short'})+'</small></button>'}).join('')+'</div></div>'}
 function renderMine(rows,pairs){
-  const me=rows.find(r=>r.id===P1.id)||rows.find(r=>P1.ek&&r.ek===P1.ek);
+  const pk=myPick(rows),me=pk?pk.r:null;if(me&&!rows.includes(me))rows=rows.concat([me]);
   if(!me&&P1.local)return `<div class="card"><h3>Choose who is viewing</h3><p>Pick your name under <b>Viewing as</b> above. If you're not listed, add your own results file, or take the test in this browser first.</p></div>`;
   if(!me)return `<div class="card"><h3>Take the test first</h3><p>The personalized view compares your results with each person's. Take the test on this page with the consent box checked, then come back here.</p></div>`;
   const others=rows.filter(r=>r!==me),n=rows.length,li=a=>'<ul>'+a.map(t=>'<li>'+t+'</li>').join('')+'</ul>';
-  const t4=me.type.slice(0,4),p=PB[t4];
+  const t4=me.type.slice(0,4),p=PB[t4];const PICK=minePicker();
   const style=[0,1,2,3,4].map(i=>[LSTR(me,i),LSTYLE[LT(me,i)]]).sort((a,b)=>b[0]-a[0]).slice(0,3);
   const mins=[];for(let i=0;i<5;i++){const l=LT(me,i),same=rows.filter(r=>LT(r,i)===l).length;if(n>=3&&same/n<=0.4)mins.push(`<b>${l} (${same} of ${n} share it):</b> ${TEAMMIN[l]}`)}
   const withWG=rows.filter(r=>r.wg),gm=gen(me),fm=fru(me),wg=[];
@@ -2105,7 +2119,7 @@ function renderMine(rows,pairs){
   gm.forEach(k=>{const c=others.filter(r=>gen(r).includes(k)).length;if(withWG.length>=3&&c<=1)wg.push(`Few others have ${WGT[k].n} as a Genius, so the team leans on you for it. Teach it and do not let it all fall on you.`)});
   const scored=others.map(r=>({r,pa:pairAdvice(me,r)})).sort((a,b)=>a.pa.common-b.pa.common||a.r.name.localeCompare(b.r.name));
   const hardest=scored.slice(0,3).filter(x=>x.pa.common<=2);
-  return `<div class="card mine"><h2 style="margin-top:0">Personalized for ${escH(me.name)} · ${escH(me.type)}</h2><p>${escH(p?p.best:'')}</p></div>
+  return `${PICK}<div class="card mine"><h2 style="margin-top:0">Personalized for ${escH(me.name)} · ${escH(me.type)}</h2><p>${escH(p?p.best:'')}</p></div>
   <h2>Your leadership style</h2><div class="grid2">${style.map(([,s])=>`<div class="card"><p>${s[0]}</p><p class="note"><b>Watch:</b> ${s[1]}</p></div>`).join('')}</div>
   ${p?`<div class="card"><h3>Your blind spots as a leader</h3>${li(p.blind.map(escH))}</div>`:''}
   <h2>How you can best lead this team</h2>
@@ -2224,7 +2238,7 @@ function personResults(r,pairs){
   ${r.parts&&r.parts.cw?`<div class="card pdk" data-k="settings" tabindex="0" title="Click for the full guide"><h3>Where each setting falls <span class="pdmore">More ›</span></h3><div class="bars pbars">${S.map((s2,i)=>{const v=[r.parts.cw,r.parts.cl,r.parts.cs],agree=v.filter(z=>(z[i]>=50)===(r.pcts[i]>=50)).length;return `<div class="bar"><div class="lab"><span><b>${s2.a}</b> ${s2.an}</span><span>${s2.bn} <b>${s2.b}</b></span></div><div class="track"><div class="mid"></div>${v.map((z,j)=>`<div class="mini" style="left:${100-z[i]}%">${'WLP'[j]}</div>`).join('')}<div class="dot" style="left:${100-r.pcts[i]}%;background:${s2.c};opacity:.85"></div></div><div class="note">${['At work','Personal life','Under pressure'].map((nm,j)=>nm+': '+fmt(s2,v[j][i])).join(' · ')} · ${agree} of 3 agree</div></div>`}).join('')}</div><p class="note">W = at work, L = personal life, P = under pressure. The big dot is the overall score.</p></div>`:''}
   ${sets}${wg}
   ${p?`<div class="grid2"><div class="card pdk" data-k="work" tabindex="0" title="Click for the full guide"><h3>How to work with them <span class="pdmore">More ›</span></h3><p>${escH(p.talk)}</p><p><b>Feedback:</b> ${escH(THEY(p.feedback))}</p></div><div class="card pdk" data-k="pressure" tabindex="0" title="Click for the full guide"><h3>Under pressure <span class="pdmore">More ›</span></h3><p><b>Signs:</b> ${escH(THEY(p.stress.looks))}</p><p><b>What helps them reset:</b> ${escH(p.stress.reset.join('; ').toLowerCase())}.</p></div></div>`:''}
-  <h3>Manager notes</h3>${mgrCard(r,null,pairs,0)}
+  <h3>Manager notes${P1.viewer&&P1.viewer!==r?' <span class="note" style="font-weight:400;font-size:14px">· compared with your '+escH(P1.viewer.type)+' result from '+new Date(P1.viewer.date).toLocaleDateString()+'</span>':''}</h3>${mgrCard(r,P1.viewer&&P1.viewer!==r?P1.viewer:null,pairs,0)}
   ${histCard(r)}
   <p class="note">Taken ${new Date(r.date).toLocaleDateString()} · ${r.tb?'test + tie-breaker':r.mode==='ctx3'?'test':'basic test'}. For team development only.</p>`;
 }
@@ -2367,7 +2381,8 @@ function renderDash(allRows){
     const strong=idx=>Math.abs(a.pcts[idx]-50)>=15&&Math.abs(b.pcts[idx]-50)>=15&&(a.pcts[idx]-50)*(b.pcts[idx]-50)<0;
     const watch=[2,3].filter(strong);
     pairs.push({a,b,cover,watch})}
-  if(mode==='mine'){B.innerHTML=renderMine(rows,pairs);mgrSearch();return}
+  if(mode==='mine'){const go=()=>{B.innerHTML=renderMine(rows,pairs);mgrSearch();B.querySelectorAll('.mpick').forEach(b=>b.onclick=()=>{P1.mineKey=b.dataset.k;go();B.scrollIntoView({behavior:'smooth'})})};go();return}
+  myPick(rows);
   if(mode==='people'){B.innerHTML=renderPeople(rows);wirePeople(rows,pairs);return}
   const comp=pairs.filter(p=>p.cover.length).sort((x,y)=>y.cover.length-x.cover.length).slice(0,8);
   const watch=pairs.filter(p=>p.watch.length).sort((x,y)=>y.watch.length-x.watch.length).slice(0,8);
