@@ -371,6 +371,7 @@ body.inside header{background:var(--navy)!important}
 <h2>Submitting your results</h2>
 <div class="card p1box" id="p1box">
 <p id="p1wait" class="note">Checking your Point One sign-in…</p>
+<p id="p1hint" hidden>You are signed in as <b id="p1who2"></b>. Take the test, then save your results at the end of your report, under <b>Submit to Point One</b>.</p>
 <div id="p1signed" hidden>
 <h3 style="margin-top:0">Save to Point One results</h3><p>Signed in as <b id="p1who"></b>.</p>
 <div id="p1names"><label class="p1lab">First name<input id="p1first" maxlength="40" autocomplete="given-name"></label>
@@ -1722,13 +1723,13 @@ async function initCloud(){
     cloudState('ok');
   }catch(e){clearTimeout(t);cloudState('none')}
 }
-function p1names(){const a=$('p1first').value.trim(),b=$('p1last').value.trim();$('p1names').hidden=!!(a&&b);if(a&&b)$('p1who').textContent=a+' '+b}
+function p1names(){const a=$('p1first').value.trim(),b=$('p1last').value.trim();$('p1names').hidden=!!(a&&b);if(a&&b){$('p1who').textContent=a+' '+b;$('p1who2').textContent=a+' '+b}}
 function cloudState(s){
-  $('p1signed').hidden=s!=='ok';$('p1none').hidden=s!=='none';$('p1wait').hidden=true;
+  $('p1signed').hidden=s!=='ok';$('p1hint').hidden=s!=='ok';$('p1who2').textContent=$('p1who').textContent;$('p1none').hidden=s!=='none';$('p1wait').hidden=true;
 }
 ['p1consent','p1first','p1last','p1role'].forEach(id=>$(id).addEventListener('input',()=>{$('p1msg').textContent=''}));
 $('p1save').onclick=()=>{const e=viewEntry||latest();if(!P1.ready){$('p1msg').textContent='You are not signed in, so use Submit to Point One above instead.';return}if(!e){$('p1msg').textContent='Take the test first.';return}if(!$('p1first').value.trim()||!$('p1last').value.trim()){$('p1names').hidden=false;$('p1msg').textContent='Please add your first and last name.';return}if(!$('p1consent').checked){$('p1msg').textContent='Please check the box first.';return}$('p1msg').textContent='';cloudSave(e,load(WGK))};
-$('subbox').after($('p1box'));
+{const sb=document.createElement('div');sb.className='card p1box noprint';sb.id='p1savebox';sb.appendChild($('p1signed'));$('subbox').after(sb)}
 $('p1del').onclick=async()=>{
   if(!P1.ready||!confirm('Delete your saved results from the Point One results? This cannot be undone.'))return;
   try{await P1.db.doc('results/'+P1.id).delete();$('p1saved').textContent='Your saved results were deleted.';$('p1del').hidden=true}catch(e){$('p1saved').textContent='Could not delete right now. Try again later.'}
